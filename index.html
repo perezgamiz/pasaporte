@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0c13">
+<title>Pasaporte</title>
+<style>
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#4a1a24,#1e080d 75%);font-family:Georgia,'Times New Roman',serif;}
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;}
+  .cover{width:min(78vw,340px);aspect-ratio:88/125;border-radius:6px 16px 16px 6px;
+    background:#6E1E2E;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:9px 9px;
+    box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.55),0 22px 50px rgba(0,0,0,.55);position:relative;color:#E4B547;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 0 11%;box-sizing:border-box;}
+  .cover::before{content:"";position:absolute;inset:4.5%;border:1px solid rgba(228,181,71,.75);border-radius:4px 10px 10px 4px;}
+  .cover::after{content:"";position:absolute;inset:6.5%;border:1px dashed rgba(228,181,71,.4);border-radius:3px 8px 8px 3px;}
+  h1{margin:0;font-size:clamp(20px,7vw,30px);letter-spacing:.35em;padding-left:.35em;font-weight:normal;}
+  .sub{font-size:clamp(14px,4.6vw,19px);font-style:italic;letter-spacing:.04em;}
+  svg{width:52%;}
+</style>
+</head>
+<body>
+<div class="cover" aria-label="Pasaporte">
+  <h1>PASAPORTE</h1>
+  <svg viewBox="-60 -60 120 120" aria-hidden="true">
+    <circle r="46" fill="none" stroke="#E4B547" stroke-width="1.6"/>
+    <g fill="#E4B547" id="dots"></g>
+    <g>
+      <path d="M0 -6 C-10 -34 -42 -40 -42 -18 C-42 -4 -24 4 -4 2 Z" fill="#E4B547"/>
+      <path d="M0 -6 C10 -34 42 -40 42 -18 C42 -4 24 4 4 2 Z" fill="#E4B547"/>
+      <path d="M-3 3 C-20 6 -34 18 -26 30 C-18 38 -6 24 -2 10 Z" fill="#E4B547"/>
+      <path d="M3 3 C20 6 34 18 26 30 C18 38 6 24 2 10 Z" fill="#E4B547"/>
+      <circle cx="-24" cy="-20" r="5" fill="#6E1E2E"/><circle cx="24" cy="-20" r="5" fill="#6E1E2E"/>
+      <circle cx="-17" cy="20" r="3.2" fill="#6E1E2E"/><circle cx="17" cy="20" r="3.2" fill="#6E1E2E"/>
+      <ellipse cx="0" cy="2" rx="2.6" ry="20" fill="#3A0E17"/>
+      <path d="M-1 -16 C-4 -26 -9 -30 -13 -31 M1 -16 C4 -26 9 -30 13 -31" stroke="#3A0E17" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="sub">Nuestros viajes</div>
+</div>
+<script>
+  var g=document.getElementById('dots');
+  for(var k=0;k<32;k++){var a=k*2*Math.PI/32,c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',(53*Math.cos(a)).toFixed(2));c.setAttribute('cy',(53*Math.sin(a)).toFixed(2));c.setAttribute('r','1.8');g.appendChild(c);}
+</script>
+</body>
+</html>
