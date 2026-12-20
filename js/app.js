@@ -34,6 +34,14 @@
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? k * 0.45 : k; d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(2) + ' ' + (y + rr * Math.sin(a)).toFixed(2); }
     return `<path d="${d}Z" fill="${f}"/>`;
   };
+  // corona (para sellos con forma de escudo)
+  const corona = t => `<svg class="sello-corona" viewBox="-42 -33 84 40" aria-hidden="true"><g>
+      <path d="M-34 6 L-38 -16 L-24 -6 L-12 -22 L0 -10 L12 -22 L24 -6 L38 -16 L34 6 Z" fill="#FFFDF8" stroke="${t}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-30 0 H30" stroke="${t}" stroke-width="1.6"/>
+      <circle cx="-38" cy="-18" r="3.2" fill="${t}"/><circle cx="-12" cy="-24" r="3.2" fill="${t}"/><circle cx="12" cy="-24" r="3.2" fill="${t}"/><circle cx="38" cy="-18" r="3.2" fill="${t}"/>
+      <path d="M0 -14 V-30 M-5 -24 H5" stroke="${t}" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-16" cy="-3" r="2" fill="${t}"/><circle cx="0" cy="-3" r="2.4" fill="${t}"/><circle cx="16" cy="-3" r="2" fill="${t}"/>
+    </g></svg>`;
   function sello(id, arriba, abajo, cls = '') {
     const S = SE.get(id), t = S.tema.tinta;
     let borde = '';
@@ -52,7 +60,7 @@
     return `<div class="sello ${cls}" style="--tinta:${t}">${aro}
       <div class="sello-arte"><svg viewBox="-62 -62 124 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S.arte()}</svg></div>
       <svg class="sello-aro" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="62.5" fill="none" stroke="${t}" stroke-width="3"/></svg>
-    </div>`;
+    </div>${S.tema.corona ? corona(t) : ''}`;
   }
 
   // ---------------- sellos de entrada (uno por visita) ----------------
@@ -83,10 +91,11 @@
       return `<div class="entrada extra" style="--rot:${rot}deg;--tinta:${tinta}" title="${esc(x.nombre)}"><svg viewBox="0 0 120 72" aria-hidden="true">
         <path d="M4 4 H116 V26 A10 10 0 0 0 116 46 V68 H4 V46 A10 10 0 0 0 4 26Z" fill="none" stroke="${tinta}" stroke-width="3"/>
         <path d="M90 8 V64" stroke="${tinta}" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <text x="48" y="22" text-anchor="middle" class="e-cab" fill="${tinta}">CONCIERTO</text>
-        <text x="47" y="42" text-anchor="middle" class="e-nombre" font-size="11" fill="${tinta}">${esc(x.nombre.toUpperCase())}</text>
-        <text x="48" y="58" text-anchor="middle" class="e-cod" fill="${tinta}">${esc(fecha)}</text>
-        <path transform="translate(97 26) scale(.9)" d="M6 0 L18 -3 V14 A4 3 0 1 1 15 11.4 V2 L9 3.6 V17 A4 3 0 1 1 6 14.4Z" fill="${tinta}"/>
+        <text x="52" y="22" text-anchor="middle" class="e-cab" fill="${tinta}">CONCIERTO</text>
+        <text x="52" y="41" text-anchor="middle" class="e-nombre" style="font-size:10.5px"${x.nombre.length > 6 ? ` textLength="${Math.min(66, x.nombre.length * 7.4)}" lengthAdjust="spacingAndGlyphs"` : ''} fill="${tinta}">${esc(x.nombre.toUpperCase())}</text>
+        <text x="52" y="58" text-anchor="middle" class="e-cod" fill="${tinta}">${esc(fecha)}</text>
+        <path transform="translate(95.5 10.5) scale(.82)" d="M6 0 L18 -3 V14 A4 3 0 1 1 15 11.4 V2 L9 3.6 V17 A4 3 0 1 1 6 14.4Z" fill="${tinta}"/>
+        ${estrella(103, 56, 4.6, tinta)}
       </svg></div>`;
     }
     return `<div class="entrada extra redondo" style="--rot:${rot}deg;--tinta:${tinta}" title="${esc(x.nombre)}"><svg viewBox="0 0 80 80" aria-hidden="true">
@@ -102,7 +111,6 @@
     const S = SE.get(ci.id), t = S.tema.tinta;
     const fechas = (ci.visitas || []).map(v => { const [y, m] = v.split('-'); return (MESES_L[m] || '') + ' ' + y; });
     const cod = (ci.codigo || 'XXX');
-    const linea = ('V<' + cod + (ci.nombre.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]+/g, '<'))).padEnd(36, '<').slice(0, 36);
     return `<div class="visado" style="--rot:${n % 2 ? 1.6 : -1.4}deg">
       <div class="v-cab"><span>VISADO · VISA</span><span>Nº ${pad2(n)}</span></div>
       <div class="v-cuerpo">
@@ -114,7 +122,6 @@
           <dt>Fecha</dt><dd>${esc(fechas.join(' · '))}</dd>
         </dl>
       </div>
-      <div class="v-mrz">${linea.replace(/</g, '&lt;')}</div>
     </div>`;
   }
 
@@ -143,7 +150,11 @@
   // 0 · portada
   let puntos = '';
   for (let k = 0; k < 32; k++) { const a = k * 2 * Math.PI / 32; puntos += `<circle cx="${(53 * Math.cos(a)).toFixed(2)}" cy="${(53 * Math.sin(a)).toFixed(2)}" r="1.8"/>`; }
-  add(`<div class="page tapa" data-density="hard"><div class="cuero"></div><div class="tapa-in">
+  const bordeTapa = `<svg class="tapa-borde" viewBox="0 0 100 142" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="4.2" y="4.2" width="91.6" height="133.6" rx="2.6" fill="none" stroke="${ORO}" stroke-width=".22" opacity=".55"/>
+      <rect x="6" y="6" width="88" height="130" rx="1.8" fill="none" stroke="${ORO}" stroke-width=".62" stroke-linecap="round" stroke-dasharray="5.2 1.8 .1 1.8" opacity=".9"/>
+    </svg>`;
+  add(`<div class="page tapa" data-density="hard"><div class="cuero"></div><div class="brillo"></div>${bordeTapa}<div class="tapa-in">
       <div class="tapa-titulares oro">${esc(D.titulares.toUpperCase())}</div>
       <svg class="tapa-emblema" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="${ORO}">${puntos}</g><circle r="46" fill="none" stroke="${ORO}" stroke-width="1.6"/>${SE.mariposa(0, 0, 84, ORO, 0, '#3A0E17')}</svg>
       <div class="tapa-titulo oro">PASAPORTE</div>
@@ -155,31 +166,28 @@
   add(`<div class="page interior" data-density="hard"><div class="guilloche"></div><div class="roseta"></div>
       <div class="interior-in">
         <div class="marca-agua">${mariposaSVG('rgba(110,30,46,.10)', 'rgba(110,30,46,.12)')}</div>
-        <p class="ruego">En nombre del amor, se ruega a las autoridades de todos los destinos que dejen pasar libremente a los titulares de este pasaporte, y que les presten la ayuda y la protección que necesiten.</p>
-        <p class="ruego-firma">— Expedido el 8 de diciembre de 2025</p>
+        <p class="ruego-cab">Este pasaporte</p>
+        <p class="ruego">reúne las ciudades que Marina y Dani han visitado juntos. Cada ciudad tiene su sello y una marca de entrada por cada visita, con el mes y el año. Las páginas que quedan libres son para los próximos viajes.</p>
+        <p class="ruego-firma">Expedido el 8 de diciembre de 2025</p>
       </div></div>`, 'Portada');
 
   // 2 · página de datos
-  const mrz1 = ('P<MDP' + D.titulares.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]+/g, '<<')).padEnd(44, '<').slice(0, 44);
-  const mrz2 = ('081225<NUNCA<CADUCA<<' + 'CDQ<<<<<<<<<<<<<<<<<<<<<<').padEnd(43, '<').slice(0, 43) + '8';
   add(`<div class="page datos"><div class="guilloche"></div><div class="roseta"></div>
-      ${cabecera('PASAPORTE · PASSPORT', 'P · MDP')}
+      ${cabecera('PASAPORTE · PASSPORT', 'P · ESP')}
       <div class="datos-cuerpo">
         <div class="datos-foto"><img src="${esc(D.fotoTitulares)}" alt="Marina y Dani"></div>
         <dl class="campos">
           <dt>Titulares / Holders</dt><dd>${esc(D.titulares)}</dd>
-          <dt>Nacionalidad / Nationality</dt><dd>Mariposa</dd>
+          <dt>Nacionalidad / Nationality</dt><dd>Española</dd>
           <dt>Fecha de expedición / Date of issue</dt><dd>${esc(D.expedicion.fecha)}</dd>
           <dt>Lugar de expedición / Place of issue</dt><dd>${esc(D.expedicion.lugar)}</dd>
           <dt>Fecha de caducidad / Expiry</dt><dd>Nunca</dd>
-          <dt>Autoridad / Authority</dt><dd>Nosotros dos</dd>
         </dl>
       </div>
       <div class="datos-firma"><span class="firma">Marina &amp; Dani</span><small>Firma de los titulares</small></div>
       <div class="holograma">${mariposaSVG('#000', '#000')}</div>
       <div class="fantasma"><img src="${esc(D.fotoTitulares)}" alt=""></div>
       <div class="datos-num">Nº 081225</div>
-      <div class="mrz"><div>${mrz1.replace(/</g, '&lt;')}</div><div>${mrz2.replace(/</g, '&lt;')}</div></div>
     </div>`, 'Datos');
 
   // ciudades: doble página cada una (izquierda impar, derecha par)
@@ -211,7 +219,7 @@
   // próximos destinos
   add(`<div class="page proximos izq">${fondo()}
       ${cabecera('PRÓXIMOS DESTINOS', pad2(num))}
-      <div class="prox-lista">${(D.proximos || []).map(pr => `<div class="prox">${sello(pr.id, pr.nombre, pr.pais, 'pendiente')}<span class="prox-sello-txt">pendiente de sellar</span><div class="prox-nombre">${esc(pr.nombre)}</div></div>`).join('')}</div>
+      <div class="prox-lista n${Math.min((D.proximos || []).length, 3)}">${(D.proximos || []).map((pr, i) => `<div class="prox"><div class="prox-sello">${sello(pr.id, pr.nombre, pr.pais, 'pendiente')}<span class="prox-sello-txt" style="--rot:${i % 2 ? 10 : -12}deg">pendiente</span></div><div class="prox-nombre">${esc(pr.nombre)}</div>${pr.previsto ? `<div class="prox-previsto">Previsto: ${esc(pr.previsto)}</div>` : ''}</div>`).join('')}</div>
     </div>`, 'Próximos destinos');
   num++;
   add(`<div class="page proximos der">${fondo()}
@@ -233,7 +241,7 @@
   add(`<div class="page interior" data-density="hard"><div class="guilloche"></div><div class="roseta"></div>
       <div class="interior-in"><div class="marca-agua">${mariposaSVG('rgba(110,30,46,.10)', 'rgba(110,30,46,.12)')}</div>
       <p class="ruego-firma">Entregado el 21 de diciembre de 2026</p></div></div>`, 'Contraportada');
-  add(`<div class="page tapa contra" data-density="hard"><div class="cuero"></div><div class="tapa-in">
+  add(`<div class="page tapa contra" data-density="hard"><div class="cuero"></div><div class="brillo"></div>${bordeTapa}<div class="tapa-in">
       <div class="contra-mariposa">${mariposaSVG(ORO, '#3A0E17')}</div>
       </div></div>`, 'Contraportada');
 
@@ -243,7 +251,35 @@
   // ---------------- libro ----------------
   const stage = document.getElementById('stage');
   const etiqueta = document.getElementById('etiqueta');
-  let flip = null, modo = null, anchoPag = 0, actual = 0;
+  let flip = null, modo = null, anchoPag = 0, altoPag = 0, actual = 0;
+
+  // cantos del libro: tapas y hojas que asoman por los lados y por abajo
+  function cantos() {
+    const lomo = document.getElementById('lomo');
+    if (!lomo || !flip) return;
+    const n = paginas.length, i = flip.getCurrentPageIndex();
+    const u = anchoPag / 100, pw = anchoPag, ph = altoPag;
+    const f = Math.min(1, Math.max(0, i / (n - 1)));
+    const max = 2.4 * u, min = 0.35 * u, b = 1.0 * u;
+    let mitades;
+    if (!modo) mitades = [['der', 0, i === 0 ? min + max : min + (1 - f) * max]];
+    else if (i === 0) mitades = [['der', pw, min + max]];
+    else if (i >= n - 1) mitades = [['izq', 0, min + max]];
+    else mitades = [['izq', 0, min + f * max], ['der', pw, min + (1 - f) * max]];
+    let h = '';
+    mitades.forEach(([lado, x0, t]) => {
+      const abajo = t * 0.75;
+      const izq = lado === 'izq';
+      const r = 2.6 * u;
+      const rad = izq ? `${r}px 0 0 ${r}px` : `0 ${r}px ${r}px 0`;
+      // tapa (cartón forrado)
+      h += `<div class="l-tapa" style="left:${(izq ? x0 - t - b : x0).toFixed(1)}px;top:${(-b * 0.5).toFixed(1)}px;width:${(pw + t + b).toFixed(1)}px;height:${(ph + abajo + b * 1.5).toFixed(1)}px;border-radius:${rad}"></div>`;
+      // hojas: lado y parte de abajo
+      h += `<div class="l-hojas-lado" style="left:${(izq ? x0 - t : x0 + pw - r).toFixed(1)}px;top:${(r * 0.3).toFixed(1)}px;width:${(t + r).toFixed(1)}px;height:${(ph + abajo - r * 0.3).toFixed(1)}px;border-radius:${rad}"></div>`;
+      h += `<div class="l-hojas-abajo" style="left:${(izq ? x0 - t * 0.6 : x0).toFixed(1)}px;top:${(ph - r).toFixed(1)}px;width:${(pw + t * 0.6).toFixed(1)}px;height:${(abajo + r).toFixed(1)}px;border-radius:${izq ? `0 0 0 ${r}px` : `0 0 ${r}px 0`}"></div>`;
+    });
+    lomo.innerHTML = h;
+  }
 
   function medidas() {
     const W = window.innerWidth, H = window.innerHeight;
@@ -261,11 +297,17 @@
     const m = medidas();
     if (flip) { try { flip.destroy(); } catch (err) { /* nada */ } flip = null; }
     stage.innerHTML = '';
+    const libro = document.createElement('div');
+    libro.id = 'libro';
+    libro.style.width = (m.horizontal ? m.pw * 2 : m.pw) + 'px';
+    libro.style.height = m.ph + 'px';
+    libro.innerHTML = '<div id="lomo"></div>';
     const book = document.createElement('div');
     book.id = 'book';
-    book.style.width = (m.horizontal ? m.pw * 2 : m.pw) + 'px';
-    book.style.height = m.ph + 'px';
-    stage.appendChild(book);
+    book.style.width = libro.style.width;
+    book.style.height = libro.style.height;
+    libro.appendChild(book);
+    stage.appendChild(libro);
     stage.style.setProperty('--u', (m.pw / 100) + 'px');
     stage.classList.toggle('vertical', !m.horizontal);
     stage.classList.toggle('horizontal', m.horizontal);
@@ -280,12 +322,13 @@
     window.__flip = flip;
     flip.on('flip', ev => { actual = ev.data; actualizar(); });
     flip.on('changeState', ev => { if (ev.data === 'flipping' || ev.data === 'user_fold') document.body.classList.add('abierto'); });
-    modo = m.horizontal; anchoPag = m.pw;
+    modo = m.horizontal; anchoPag = m.pw; altoPag = m.ph;
     actual = flip.getCurrentPageIndex();
     actualizar();
   }
 
   function actualizar() {
+    cantos();
     const i = flip ? flip.getCurrentPageIndex() : 0;
     const p = paginas[i] || paginas[0];
     let txt = p.etiqueta;

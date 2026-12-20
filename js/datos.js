@@ -35,7 +35,7 @@ window.PASAPORTE = {
       id: 'venecia', nombre: 'Venecia', region: 'Véneto', pais: 'Italia', codigo: 'VCE',
       visitas: ['2026-03'],
       extras: [{ tipo: 'transito', nombre: 'Murano', fecha: '2026-03' }, { tipo: 'transito', nombre: 'Burano', fecha: '2026-03' }],
-      fotos: ['fotos/venecia-1.jpg', 'fotos/venecia-4.jpg']
+      fotos: ['fotos/venecia-1.jpg', 'fotos/venecia-3.jpg']
     },
     {
       id: 'madrid', nombre: 'Madrid', region: '', pais: 'España', codigo: 'MAD',
@@ -56,21 +56,18 @@ window.PASAPORTE = {
     {
       id: 'malaga', nombre: 'Málaga', region: 'Andalucía', pais: 'España', codigo: 'AGP',
       visitas: ['2026-07'],
-      fotos: []
+      fotos: ['fotos/malaga-1.jpg', 'fotos/malaga-2.jpg']
     },
     {
       id: 'granada', nombre: 'Granada', region: 'Andalucía', pais: 'España', codigo: 'GRX',
       visitas: ['2026-07'],
       fotos: ['fotos/granada-1.jpg']
-    },
-    {
-      id: 'zaragoza', nombre: 'Zaragoza', region: 'Aragón', pais: 'España', codigo: 'ZAZ',
-      visitas: ['2026-12'],
-      fotos: []
     }
   ],
 
+  // destinos pendientes: cuando vayamos, se pasan a "ciudades" con su fecha y sus fotos
   proximos: [
+    { id: 'zaragoza', nombre: 'Zaragoza', pais: 'España', previsto: 'diciembre 2026' },
     { id: 'paris', nombre: 'París', pais: 'Francia' }
   ]
 

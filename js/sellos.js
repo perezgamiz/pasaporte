@@ -114,37 +114,61 @@
 
   S.tamarit = {
     tema: { tinta: '#3F6B3A', papel: '#F7F3E8', acento: '#C9874B', fondo: '#E7DDC2' },
+    // dibujo fiel a la foto del castillo de Tamarit desde la playa
     arte() {
-      let o = r(-62, -62, 124, 124, '#FBE3C2');
-      o += c(-30, -22, 17, '#F2A65A');
-      o += r(-62, 12, 124, 50, '#2BA0A0');
-      o += s(ola(-62, 62, 20, 1.6, 10), '#8FD3D1', 1.2) + s(ola(-62, 62, 30, 1.6, 10), '#8FD3D1', 1.2);
-      // promontorio
-      o += p('M-44 24 L-32 4 L-16 -2 L10 -4 L26 2 L40 14 L48 24Z', '#C9874B');
-      o += p('M10 -4 L26 2 L40 14 L48 24 L20 24 Q22 10 10 -4Z', '#A86A35');
-      // castillo
-      const st = '#EBD2A6', sh = '#D2B07E', dk = '#8A5A2E';
-      o += r(-22, -20, 30, 18, st) + almenas(-22, -20, 30, st, 5, 3, 3);
-      o += r(4, -34, 13, 32, st) + almenas(4, -34, 13, st, 3.6, 2.4, 3) + r(13, -34, 4, 32, sh);
-      o += r(-14, -13, 3, 6, dk, 'rx="1.5"') + r(-5, -13, 3, 6, dk, 'rx="1.5"') + r(8.5, -27, 3, 7, dk, 'rx="1.5"');
-      // pinos
-      o += pino(-44, 6, 24, 14, '#3F6B3A', '#5B3B22') + pino(34, 4, 20, 10, '#3F6B3A', '#5B3B22') + pino(-28, 0, 14, 6, '#4F7F45', '#5B3B22');
-      // playa y tienda de camping
-      o += p('M-62 44 Q-20 36 26 46 Q46 50 62 46 L62 62 L-62 62Z', '#F1D9A7');
-      o += p('M14 54 L26 39 L38 54Z', '#E26D4E') + p('M23.5 54 L26 46 L28.5 54Z', '#A9442F');
-      o += mariposa(44, -40, 13, '#E4B547', 12);
+      const st = '#D8B98C', ss = '#C29C6B', te = '#B8613A', ve = '#5A4632', pi = '#3F5E3A', pi2 = '#4E7046';
+      let o = r(-62, -62, 124, 124, '#C8DCEC');
+      // nube lenticular
+      o += p('M-62 -40 Q-30 -50 8 -44 Q-24 -40 -62 -34Z', '#E6EEF6') + p('M-20 -54 Q10 -60 46 -52 Q14 -50 -20 -54Z', '#DCE7F1');
+      // pinar del cerro
+      o += p('M-62 -6 Q-52 -20 -40 -22 Q-28 -34 -10 -36 Q8 -44 26 -38 Q44 -36 62 -32 L62 24 L-62 24Z', pi);
+      [[-52, -16, 6], [-40, -22, 7], [-26, -31, 7], [-10, -35, 7], [6, -40, 8], [22, -38, 7], [36, -36, 7], [50, -34, 7], [60, -31, 6]].forEach(([x, y, k]) => o += e(x, y, k, k * 0.62, pi2));
+      // casa de la derecha
+      o += r(32, -21, 15, 13, '#EDE3D2') + p('M31 -21 L39.5 -25 L48 -21Z', te) + r(35, -17, 2, 2.6, ve) + r(41, -17, 2, 2.6, ve) + r(38, -12.6, 2.4, 4.6, ve);
+      // edificio bajo y campanario de la iglesia
+      o += r(-5, -27, 23, 16, '#E2CDB0') + r(-5, -27, 23, 2, '#CDB596');
+      o += r(-2.4, -33.6, 13.2, 14, st) + r(8, -33.6, 2.8, 14, ss);
+      o += r(0.2, -31.5, 3, 4.4, ve, 'rx="1.5"') + r(5.2, -31.5, 3, 4.4, ve, 'rx="1.5"') + r(-3, -34.6, 14.4, 1.4, ss);
+      // nave y espadaña pequeña
+      o += p('M-21 -24.6 L-2.4 -24.6 L-2.4 -20 L-21 -20Z', ss) + p('M-22 -24.6 L-12 -28.4 L-2 -24.6Z', te);
+      o += p('M-12.4 -27.4 L-12.4 -31 L-10 -33.4 L-7.6 -31 L-7.6 -27.4Z', st) + r(-10.8, -31, 1.6, 2.2, ve, 'rx=".8"');
+      // torre con tejado a cuatro aguas y ventanitas
+      o += r(-28.8, -37.6, 12, 12.6, st) + r(-19.6, -37.6, 2.8, 12.6, ss);
+      o += p('M-30 -37.4 L-22.8 -42.4 L-15.6 -37.4Z', te) + s('M-22.8 -42.4 L-22.8 -45.6', '#5A4632', .5);
+      [-27, -24.4, -21.8].forEach(x => o += r(x, -34.6, 1.4, 2.4, ve, 'rx=".7"'));
+      // bloque principal
+      o += r(-34.2, -25.8, 24.6, 28.2, st) + r(-15, -25.8, 5.4, 28.2, ss) + p('M-35 -25.8 L-22 -28.4 L-9 -25.8Z', te);
+      o += r(-28.6, -20, 2, 3.4, ve) + r(-28.8, -4.4, 2, 3, ve) + c(-21, -19, 0.7, ve) + c(-17.6, -19, 0.7, ve);
+      o += s('M-29 -14 Q-26 -8 -27 -2 M-27 -10 Q-23 -8 -22 -2', '#7C8A5A', .6, 'opacity=".7"');
+      // murallas
+      o += r(-9.6, -10.6, 72, 12, '#CDB084') + r(-9.6, -10.6, 72, 1.4, '#BFA275');
+      o += r(-52, -1.8, 29, 16, '#CDB084') + r(-52, -1.8, 29, 1.4, '#BFA275') + r(-62, 4, 14, 14, '#C6A97C');
+      o += e(6, -8, 6, 2.4, '#6B7F4A') + e(24, -7, 5, 2.2, '#6B7F4A') + e(50, -6, 6, 2.6, '#6B7F4A');
+      // acantilado de roca dorada
+      o += p('M-62 18 L-52 12 L-40 13 L-30 8 L-16 4 L0 6 L14 2 L30 4 L46 2 L62 4 L62 26 L40 27 L20 25 L0 26 L-20 27 L-40 26 L-62 28Z', '#D9A75A');
+      o += p('M-30 8 L-22 16 L-26 24 L-16 26 L-10 14 L0 6 L-16 4Z', '#C8924A') + p('M14 2 L20 12 L16 24 L30 24 L28 10 L30 4Z', '#C8924A') + p('M46 2 L52 14 L48 24 L62 24 L62 4Z', '#B9883F');
+      [[-44, 14, 4], [-6, 12, 3.4], [8, 10, 3], [36, 10, 3.6], [56, 12, 3]].forEach(([x, y, k]) => o += e(x, y, k, k * .6, '#6B7F4A'));
+      // mar a la izquierda y playa en primer plano
+      o += p('M-62 26 L-6 26 Q-2 34 -16 40 L-62 46Z', '#3E8FB0');
+      o += s('M-62 30 Q-40 27 -14 29', '#E8F4F8', 1.4) + s('M-60 36 Q-42 33 -22 35', '#BFE0EC', 1) + s('M-62 42 Q-48 39 -30 40', '#BFE0EC', .9);
+      o += p('M-62 46 Q-16 40 -6 26 L62 26 L62 62 L-62 62Z', '#EAD7AE') + p('M-62 54 Q0 46 62 50 L62 62 L-62 62Z', '#E2CB9C');
+      // dos figuritas paseando por la playa
+      o += c(17, 35.4, 1.1, '#3B3127') + r(16.1, 36.4, 1.8, 4.4, '#3B3127', 'rx=".8"') + c(21, 35.2, 1.1, '#3B3127') + r(20.1, 36.2, 1.8, 4.6, '#3B3127', 'rx=".8"') + s('M17.9 38 L20.1 38', '#3B3127', .6);
+      o += mariposa(28, -40, 10, '#E4B547', 12);
       return o;
     },
     paisaje() {
       let o = '';
-      o += pino(10, 30, 16, 9, 'currentColor', 'currentColor') + pino(24, 30, 12, 7, 'currentColor', 'currentColor');
-      // roca y castillo
-      o += p('M48 32 L54 22 L64 19 L78 18 L88 24 L94 32Z', 'currentColor', 'opacity=".75"');
-      o += r(60, 10, 16, 9, 'currentColor') + almenas(60, 10, 16, 'currentColor', 3, 1.6, 1.6) + r(73, 4, 7, 15, 'currentColor') + almenas(73, 4, 7, 'currentColor', 2.2, 1.3, 1.6);
-      // camping y playa (pág. derecha)
-      o += p('M128 31 L135 23 L142 31Z', 'currentColor') + p('M146 31 L151 25 L156 31Z', 'currentColor');
-      o += s('M170 31 L170 21', 'currentColor', 0.6) + p('M162 22 Q170 16 178 22Z', 'currentColor');
-      o += pino(188, 30, 14, 8, 'currentColor', 'currentColor');
+      o += p('M0 18 Q14 10 30 12 Q46 4 64 8 Q80 4 100 10 L100 31 L0 31Z', 'currentColor', 'opacity=".45"');
+      // castillo: torre con tejado, bloque, espadaña y murallas
+      o += r(36, 10, 12, 12, 'currentColor') + r(37, 6, 4.4, 4, 'currentColor') + p('M36.6 6 L39.2 3.6 L41.8 6Z', 'currentColor');
+      o += r(49, 8, 5, 6, 'currentColor') + r(30, 20, 40, 5, 'currentColor') + r(54, 13, 8, 7, 'currentColor');
+      o += p('M24 31 L30 24 L70 24 L78 31Z', 'currentColor', 'opacity=".8"');
+      o += pino(10, 28, 14, 8, 'currentColor', 'currentColor') + pino(88, 26, 12, 7, 'currentColor', 'currentColor');
+      // playa con sombrillas y tiendas de camping (der.)
+      o += s('M124 31 L124 23', 'currentColor', 0.6) + p('M118 24 Q124 19 130 24Z', 'currentColor');
+      o += p('M140 31 L147 23 L154 31Z', 'currentColor') + p('M158 31 L163 25 L168 31Z', 'currentColor');
+      o += pino(186, 30, 14, 8, 'currentColor', 'currentColor');
       o += r(0, 31, 200, 9, 'currentColor', 'opacity=".55"');
       return o;
     }
@@ -200,37 +224,61 @@
 
   S.sevilla = {
     tema: { tinta: '#B47712', papel: '#FBF5E6', acento: '#A63A23', fondo: '#F0DCA8' },
+    // la Giralda con la catedral y una callejuela del barrio de Santa Cruz
     arte() {
       let o = r(-62, -62, 124, 124, '#FCE7B8');
-      o += c(0, -4, 36, '#F7CF7A');
+      o += c(-6, -14, 36, '#F7D58A');
+      // catedral gótica
+      const ca = '#E8CDA0', cs = '#D2B07C', vd = '#A9824F';
+      o += r(-8, 6, 70, 40, ca) + r(-8, 6, 70, 3, cs);
+      for (let x = -4; x < 62; x += 8) o += p(`M${x - 1.6} 6 L${x} -6 L${x + 1.6} 6Z`, ca) + r(x - 1.2, 6, 2.4, 40, cs);
+      [0, 16, 32, 48].forEach(x => o += p(`M${x + 2} 30 L${x + 2} 18 Q${x + 5.5} 11 ${x + 9} 18 L${x + 9} 30Z`, vd));
+      o += c(24, 4, 0, ca) + p('M10 6 Q24 -8 38 6Z', ca) + c(24, 2, 4, vd) + c(24, 2, 2, '#F3DDB4');
+      o += s('M-4 14 Q4 4 12 6 M44 6 Q52 4 58 14', cs, 1.2);
       // Giralda
       const g = '#E3B47A', gs = '#C98F52', b = '#F5E1B8', dk = '#8C4B22';
-      o += r(-10, -22, 20, 70, g) + r(4, -22, 6, 70, gs);
-      for (let yy = -14; yy < 40; yy += 10) o += r(-3, yy, 6, 6, dk, 'rx="3"');
-      o += r(-9, -36, 18, 14, b) + r(-6, -33, 3, 8, dk, 'rx="1.5"') + r(-1.5, -33, 3, 8, dk, 'rx="1.5"') + r(3, -33, 3, 8, dk, 'rx="1.5"');
-      o += r(-7, -44, 14, 8, b) + r(-5, -50, 10, 6, g) + p('M-5 -50 Q0 -57 5 -50Z', g);
-      o += s('M0 -56 L0 -61', '#8C6A2B', 1) + c(0, -62, 1.6, '#D9A441');
+      o += r(-34, -18, 18, 66, g) + r(-21, -18, 5, 66, gs);
+      for (let y = -12; y < 44; y += 8) o += s(`M-32 ${y} L-28 ${y + 4} L-32 ${y + 8} M-28 ${y} L-32 ${y + 4} M-22 ${y} L-18 ${y + 4} L-22 ${y + 8} M-18 ${y} L-22 ${y + 4}`, dk, .45, 'opacity=".55"');
+      [-10, 6, 22].forEach(y => o += r(-27.6, y, 2.2, 5, dk, 'rx="1.1"') + r(-24.6, y, 2.2, 5, dk, 'rx="1.1"'));
+      o += r(-35, -19.5, 20, 1.8, gs) + r(-33, -33, 16, 14, b) + r(-35, -33.6, 20, 1.6, gs);
+      [-30.6, -26.4, -22.2].forEach(x => o += p(`M${x} -21 L${x} -28 Q${x + 1.4} -30.4 ${x + 2.8} -28 L${x + 2.8} -21Z`, dk));
+      o += r(-31, -41, 12, 8, b) + c(-25, -37, 2, dk) + r(-29, -47, 8, 6, g) + r(-27.4, -51, 4.8, 4, b) + p('M-27.4 -51 Q-25 -55.6 -22.6 -51Z', g);
+      o += s('M-25 -55 L-25 -60', '#8C6A2B', .9) + c(-25, -61, 1.4, '#D9A441') + p('M-25 -62 L-21.6 -60.4 L-25 -59.6Z', '#D9A441');
+      // callejuela de Santa Cruz (primer plano izq.)
+      o += p('M-62 -26 L-42 -14 L-42 62 L-62 62Z', '#FBF7EF') + p('M-44.6 -15.6 L-42 -14 L-42 62 L-44.6 62Z', '#E2A93B') + r(-62, 50, 20, 12, '#E2A93B');
+      o += r(-58, 4, 10, 14, '#3B2F2A', 'rx="1"') + r(-57, 5, 8, 12, '#6B8FB0');
+      o += s('M-60 18 L-46 18 M-60 24 L-46 24 M-58 18 L-58 24 M-55 18 L-55 24 M-52 18 L-52 24 M-49 18 L-49 24', '#3B2F2A', .7);
+      [[-58, 16.6], [-54, 16], [-50, 16.8], [-47, 16.2]].forEach(([x, y]) => o += c(x, y, 1.5, '#D9363E') + c(x + 1, y + 1, 1, '#3E7A3E'));
+      o += s('M-44 -6 L-38 -6', '#3B2F2A', .8) + p('M-40 -6 L-37 -6 L-36 -1 L-41 -1Z', '#3B2F2A') + r(-39.8, -5.4, 2.6, 3.8, '#F7D774');
       // suelo de azulejos
-      o += r(-62, 40, 124, 22, '#FFFFFF') + r(-62, 40, 124, 2.2, '#1E4F9C');
-      for (let xx = -60; xx < 62; xx += 9) o += p(`M${xx} 51 L${xx + 4.5} 46.5 L${xx + 9} 51 L${xx + 4.5} 55.5Z`, '#1E4F9C') + c(xx + 4.5, 51, 1.3, '#F2B94B');
-      // ramas de naranjo
-      o += s('M-62 30 Q-48 22 -34 26', '#5B3B22', 2) + s('M62 -40 Q50 -32 40 -36', '#5B3B22', 2);
-      [[-54, 24, -30], [-44, 30, 25], [-38, 21, -10], [54, -44, 20], [46, -30, -25]].forEach(([x, y, a]) => o += e(x, y, 6, 2.6, '#3E7A3E', `transform="rotate(${a} ${x} ${y})"`));
-      [[-48, 28], [-36, 31], [-56, 33], [50, -34], [42, -42]].forEach(([x, y]) => o += c(x, y, 4.4, '#F28C28') + c(x - 1.3, y - 1.3, 1.1, '#FFD08A'));
-      o += mariposa(-34, -40, 13, '#A63A23', -16, '#3A0E17');
+      o += r(-42, 46, 104, 16, '#FFFFFF') + r(-42, 46, 104, 2, '#1E4F9C');
+      for (let xx = -40; xx < 62; xx += 9) o += p(`M${xx} 55 L${xx + 4.5} 50.5 L${xx + 9} 55 L${xx + 4.5} 59.5Z`, '#1E4F9C') + c(xx + 4.5, 55, 1.2, '#F2B94B');
+      // naranjas
+      o += s('M62 -44 Q52 -36 42 -40', '#5B3B22', 1.8);
+      [[54, -46, 20], [46, -34, -25]].forEach(([x, y, a]) => o += e(x, y, 5.5, 2.4, '#3E7A3E', `transform="rotate(${a} ${x} ${y})"`));
+      [[50, -38], [43, -45]].forEach(([x, y]) => o += c(x, y, 4, '#F28C28') + c(x - 1.2, y - 1.2, 1, '#FFD08A'));
+      o += mariposa(6, -46, 12, '#A63A23', -16, '#3A0E17');
       return o;
     },
     paisaje() {
       let o = '';
-      // Giralda (izq.)
-      o += r(30, 6, 7, 26, 'currentColor') + r(30.5, 1, 6, 5, 'currentColor') + r(31.5, -2, 4, 3, 'currentColor') + p('M32 -2 Q33.5 -5 35 -2Z', 'currentColor');
-      // naranjos
-      [[10, 31, 7], [56, 31, 6], [80, 31, 7]].forEach(([x, y, k]) => o += r(x - 0.5, y - k, 1, k, 'currentColor') + c(x, y - k, k * 0.75, 'currentColor'));
-      // arcos de la Plaza de España
-      for (let x = 100; x < 160; x += 6) o += p(`M${x} 31 L${x} 24 Q${x + 3} 19 ${x + 6} 24 L${x + 6} 31 L${x + 5} 31 L${x + 5} 24.5 Q${x + 3} 21.5 ${x + 1} 24.5 L${x + 1} 31Z`, 'currentColor');
-      o += r(100, 17, 60, 3, 'currentColor');
-      // Torre del Oro
-      o += r(172, 16, 10, 16, 'currentColor') + almenas(172, 16, 10, 'currentColor', 2.4, 1.4, 1.6) + r(174, 9, 6, 7, 'currentColor') + p('M174 9 Q177 4 180 9Z', 'currentColor');
+      // Santa Cruz: casas con balcones y farol, y la Giralda detrás (izq.)
+      o += r(52, 2, 6, 29, 'currentColor', 'opacity=".55"') + r(52.6, -3, 4.8, 5, 'currentColor', 'opacity=".55"') + p('M53.2 -3 Q55 -6 56.8 -3Z', 'currentColor', 'opacity=".55"');
+      [[0, 14, 12], [13, 18, 10], [24, 12, 13], [38, 16, 11], [62, 13, 12], [75, 17, 10], [86, 12, 13]].forEach(([x, h, w]) => {
+        o += r(x, 31 - h, w - 0.8, h, 'currentColor', 'opacity=".8"');
+        o += r(x + w * 0.25, 31 - h * 0.62, w * 0.45, 0.6, 'currentColor') + r(x + w * 0.25, 31 - h * 0.62, w * 0.45, 2.2, 'currentColor', 'opacity=".5"');
+      });
+      o += s('M36 16 L33 16', 'currentColor', 0.5) + p('M32.4 16 L34.2 16 L34.6 19 L32 19Z', 'currentColor');
+      // guitarra (der.)
+      o += `<g transform="translate(128 31) rotate(-16)" fill="currentColor">
+        <path fill-rule="evenodd" d="M-5 -5.4 a5 5.4 0 1 0 10 0 a5 5.4 0 1 0 -10 0Z M-1.6 -7.6 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0Z"/>
+        <path fill-rule="evenodd" d="M-3.9 -12.6 a3.9 4 0 1 0 7.8 0 a3.9 4 0 1 0 -7.8 0Z M-1.6 -10 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0Z"/>
+        <rect x="-.8" y="-30" width="1.6" height="16"/><rect x="-1.4" y="-34" width="2.8" height="4.4" rx=".6"/></g>`;
+      // arcos de la Plaza de España y Torre del Oro
+      for (let x = 142; x < 172; x += 6) o += p(`M${x} 31 L${x} 24 Q${x + 3} 19 ${x + 6} 24 L${x + 6} 31 L${x + 5} 31 L${x + 5} 24.5 Q${x + 3} 21.5 ${x + 1} 24.5 L${x + 1} 31Z`, 'currentColor');
+      o += r(142, 17, 30, 3, 'currentColor');
+      o += r(180, 16, 10, 16, 'currentColor') + almenas(180, 16, 10, 'currentColor', 2.4, 1.4, 1.6) + r(182, 9, 6, 7, 'currentColor') + p('M182 9 Q185 4 188 9Z', 'currentColor');
+      [[106, 31, 6], [116, 31, 5]].forEach(([x, y, k]) => o += r(x - 0.5, y - k, 1, k, 'currentColor') + c(x, y - k, k * 0.75, 'currentColor'));
       o += r(0, 31, 200, 9, 'currentColor', 'opacity=".5"');
       return o;
     }
@@ -238,12 +286,13 @@
 
   S.cadiz = {
     tema: { tinta: '#C9553A', papel: '#FBF3EC', acento: '#E6B53C', fondo: '#F3D2BE' },
+    // catedral de la cúpula dorada, el mar al atardecer y la playa (con kitesurf, por Tarifa)
     arte() {
       let o = r(-62, -62, 124, 124, '#FAD3AE');
       o += c(34, 4, 13, '#F27B3D');
       o += r(-62, 14, 124, 48, '#1F6F9E');
       o += r(26, 18, 16, 1.6, '#F6A26B') + r(29, 22, 10, 1.6, '#F6A26B') + r(31, 26, 6, 1.6, '#F6A26B');
-      o += s(ola(-62, 62, 34, 1.6, 10), '#6FB0D6', 1.2) + s(ola(-62, 62, 46, 1.6, 10), '#6FB0D6', 1.2);
+      o += s(ola(-62, 62, 32, 1.6, 10), '#6FB0D6', 1.2);
       // catedral
       const w = '#F4E9D8', sh = '#DCC9AE', d = '#E6B53C', ds = '#C9952A';
       o += r(-36, -4, 46, 20, w) + r(-42, -24, 11, 40, w) + r(5, -24, 11, 40, w) + r(12, -24, 4, 40, sh);
@@ -252,21 +301,31 @@
       o += s('M-20 -16 Q-17 -32 -14 -38 M-8 -16 Q-11 -32 -14 -38', ds, 1) + r(-16, -42, 4, 5, w) + p('M-16.5 -42 Q-14 -46 -11.5 -42Z', d);
       o += r(-39, -18, 4, 6, '#8C6A4A', 'rx="2"') + r(8.5, -18, 4, 6, '#8C6A4A', 'rx="2"') + r(-17, 2, 6, 12, '#8C6A4A', 'rx="3"');
       o += r(-62, 14, 124, 3, '#E9DCC6');
+      // playa en primer plano con sombrilla
+      o += p('M-62 46 Q-10 36 62 42 L62 62 L-62 62Z', '#F1D9A7') + p('M-62 54 Q0 46 62 52 L62 62 L-62 62Z', '#E8CB92');
+      o += s('M-30 52 L-26 36', '#6B4A2B', 1) + p('M-38 40 Q-26 28 -14 36 Z', '#E5484D') + p('M-30 34.6 Q-26 30 -22 33.4 L-26 36.6Z', '#FFFFFF');
+      o += r(-46, 50, 10, 2.6, '#FFFFFF', 'rx="1"') + r(-46, 50, 3.4, 2.6, '#2C6FA6', 'rx="1"');
+      // kitesurf
+      o += p('M30 -38 Q41 -48 54 -38 Q41 -43 30 -38Z', '#E5484D') + p('M41 -45.6 Q47 -45 54 -38 Q47 -42 41 -43.4Z', '#B83236') + s('M30 -38 L24 33 M54 -38 L24 33', '#3B3127', .35);
+      o += s('M20 35 L28 35', '#FFFFFF', 1.4) + c(24, 30.6, 1, '#3B3127') + s('M24 31.6 L24 34.4', '#3B3127', 1) + s('M16 36.4 Q20 35.4 22 36.6', '#FFFFFF', .7);
       // palmera y gaviota
       o += palmera(48, 16, 30, '#2E5E3E', 6);
-      o += s('M-54 -38 q4 -4 8 0 q4 -4 8 0', '#3B3127', 1.3);
-      o += mariposa(-50, -22, 12, '#E6B53C', 10);
+      o += s('M-16 -52 q3 -3 6 0 q3 -3 6 0', '#3B3127', 1.1);
+      o += mariposa(-49, -30, 10, '#E6B53C', 10);
       return o;
     },
     paisaje() {
       let o = '';
-      // catedral (izq.)
+      // catedral, palmeras y playa con sombrillas (izq.)
       o += r(40, 18, 26, 13, 'currentColor') + r(36, 8, 6, 23, 'currentColor') + r(64, 8, 6, 23, 'currentColor');
       o += p('M44 18 Q53 2 62 18Z', 'currentColor') + p('M36 8 Q39 4 42 8Z', 'currentColor') + p('M64 8 Q67 4 70 8Z', 'currentColor');
       o += palmera(14, 31, 20, 'currentColor', 4) + palmera(84, 31, 16, 'currentColor', -3);
-      // castillo de San Sebastián y faro (der.)
-      o += r(150, 22, 30, 9, 'currentColor') + almenas(150, 22, 30, 'currentColor', 3, 1.6, 1.6) + r(176, 6, 4, 16, 'currentColor') + p('M175 6 L178 2 L181 6Z', 'currentColor');
-      o += palmera(124, 31, 18, 'currentColor', 3);
+      [[24, 31], [30, 31], [92, 31]].forEach(([x, y]) => o += s(`M${x} ${y} L${x} ${y - 6}`, 'currentColor', 0.5) + p(`M${x - 3.4} ${y - 5.6} Q${x} ${y - 9} ${x + 3.4} ${y - 5.6}Z`, 'currentColor'));
+      // Tarifa: molinos, castillo y cometas de kitesurf (der.)
+      [[112, 16], [124, 12], [136, 15]].forEach(([x, y]) => o += r(x - 0.4, y, 0.8, 31 - y, 'currentColor') + s(`M${x} ${y} L${x} ${y - 6} M${x} ${y} L${x - 5.2} ${y + 3} M${x} ${y} L${x + 5.2} ${y + 3}`, 'currentColor', 0.6) + c(x, y, 0.9, 'currentColor'));
+      o += p('M104 31 Q120 20 146 24 L146 31Z', 'currentColor', 'opacity=".55"');
+      o += r(178, 20, 18, 11, 'currentColor') + almenas(178, 20, 18, 'currentColor', 3, 1.6, 1.6) + r(190, 13, 5, 7, 'currentColor') + almenas(190, 13, 5, 'currentColor', 1.8, 1, 1.2);
+      [[154, 6, 0], [166, 2, 1], [172, 10, 0]].forEach(([x, y, k]) => o += p(`M${x - 5} ${y} Q${x} ${y - 4} ${x + 5} ${y} Q${x} ${y - 2.4} ${x - 5} ${y}Z`, 'currentColor') + s(`M${x - 5} ${y} L${x - 2 + k * 2} 31 M${x + 5} ${y} L${x - 2 + k * 2} 31`, 'currentColor', 0.2));
       o += r(0, 31, 200, 9, 'currentColor', 'opacity=".55"');
       return o;
     }
@@ -321,37 +380,51 @@
 
   S.granada = {
     tema: { tinta: '#7E2A4E', papel: '#FAF2F2', acento: '#4C7A3A', fondo: '#EBD3D9' },
+    // la Alhambra en lo alto de la colina, con Sierra Nevada nevada detrás (vista desde el Albaicín)
     arte() {
-      let o = r(-62, -62, 124, 124, '#F6DCC0');
-      o += p('M-62 -6 L-40 -26 L-28 -18 L-10 -37 L8 -23 L22 -31 L44 -13 L62 -21 L62 10 L-62 10Z', '#93A3C6');
-      o += p('M-46 -20.5 L-40 -26 L-34 -22 L-37 -20 L-41 -21.5Z', '#FFFFFF') + p('M-17 -30 L-10 -37 L-3 -31.5 L-7 -29 L-11 -31Z', '#FFFFFF') + p('M16 -27 L22 -31 L28 -26 L24 -25 L20 -26.5Z', '#FFFFFF');
-      o += p('M-62 8 Q-30 -6 0 -2 Q30 2 62 -2 L62 62 L-62 62Z', '#7C8F5A');
-      // Alhambra
-      const a = '#B9573D', as = '#954330';
-      o += r(-50, -8, 98, 10, a);
-      o += r(-52, -20, 13, 14, a) + almenas(-52, -20, 13, a, 3.5, 2, 2.6);
-      o += r(-10, -24, 16, 18, a) + almenas(-10, -24, 16, a, 3.6, 2, 2.6) + r(2, -24, 4, 18, as);
-      o += r(20, -15, 9, 9, a) + almenas(20, -15, 9, a, 3.2, 1.8, 2.2) + r(36, -13, 8, 7, a);
-      o += r(-6, -19, 2.4, 4, '#5A2418', 'rx="1.2"') + r(-1.6, -19, 2.4, 4, '#5A2418', 'rx="1.2"');
-      // cipreses
-      [[-30, 8, 18], [-24, 9, 14], [44, 8, 18], [12, 10, 12]].forEach(([x, y, h]) => o += cipres(x, y, h, '#2F4F2F'));
-      // granada (la fruta)
-      o += e(-12, 23, 8, 3, '#4C7A3A', 'transform="rotate(-35 -12 23)"');
-      o += c(18, 38, 18, '#C1272D') + p('M18 38 m-14 6 a18 18 0 0 0 26 4', 'none', 'stroke="#8E1B21" stroke-width="2.5" fill="none"');
-      o += p('M12 21 L13 16 L15.5 19.5 L18 15 L20.5 19.5 L23 16 L24 21Z', '#8E1B21');
-      o += e(10, 31, 3.5, 5, '#E9636B', 'transform="rotate(30 10 31)"');
-      o += e(30, 22, 8, 3, '#4C7A3A', 'transform="rotate(-25 30 22)"');
-      o += mariposa(-34, -40, 13, '#E4B547', -8);
+      let o = r(-62, -62, 124, 124, '#F6CFA8') + r(-62, -62, 124, 30, '#F3BE96');
+      // Sierra Nevada
+      o += p('M-62 -12 L-46 -26 L-34 -20 L-14 -42 L4 -28 L20 -38 L40 -18 L52 -24 L62 -16 L62 8 L-62 8Z', '#8E9CC2');
+      o += p('M-52 -21 L-46 -26 L-38 -22.4 L-41 -20 L-45 -22 L-48 -19Z', '#FFFFFF');
+      o += p('M-26 -29 L-14 -42 L-2 -31 L-6 -28 L-10 -31 L-14 -27 L-19 -30 L-22 -27Z', '#FFFFFF');
+      o += p('M10 -31 L20 -38 L32 -26 L27 -25 L23 -29 L18 -26 L14 -29Z', '#FFFFFF') + p('M47 -21 L52 -24 L58 -19 L54 -18.5Z', '#FFFFFF');
+      // colina de la Sabika, alta y boscosa
+      o += p('M-62 34 Q-56 12 -44 4 Q-40 0 -36 0 L44 -2 Q54 0 58 8 Q62 14 62 20 L62 62 L-62 62Z', '#4E6B3C');
+      [[-50, 14], [-44, 22], [-56, 26], [-36, 10], [-30, 20], [-20, 12], [-8, 18], [6, 12], [18, 20], [30, 12], [44, 16], [54, 22], [40, 26], [-12, 26], [8, 26], [26, 28]].forEach(([x, y]) => o += c(x, y, 3.6, '#3F5A31'));
+      // la Alhambra: Alcazaba, palacios, Comares y torres de la muralla
+      const a = '#C66A44', as = '#A9553A', ac = '#D9946A', v = '#5A2418';
+      o += r(-40, -6, 86, 8, a) + r(-40, 0, 86, 2, as);
+      o += r(-46, -20, 13, 16, a) + almenas(-46, -20, 13, a, 3.4, 2, 2.4) + r(-36, -20, 3, 16, as) + r(-42, -14, 2, 3, v, 'rx="1"') + r(-38.6, -14, 2, 3, v, 'rx="1"');
+      o += r(-32, -14, 9, 10, a) + almenas(-32, -14, 9, a, 3, 1.8, 2.2);
+      o += r(-20, -12, 16, 8, ac) + r(-20, -12, 16, 1.4, as) + r(-17, -9, 1.6, 3, v) + r(-13, -9, 1.6, 3, v) + r(-9, -9, 1.6, 3, v);
+      o += r(-2, -24, 15, 20, a) + almenas(-2, -24, 15, a, 3.4, 2, 2.6) + r(10, -24, 3, 20, as) + r(2, -18, 2.2, 4, v, 'rx="1.1"') + r(6, -18, 2.2, 4, v, 'rx="1.1"');
+      o += r(16, -12, 8, 8, a) + almenas(16, -12, 8, a, 2.8, 1.6, 2) + r(28, -10, 7, 6, a) + almenas(28, -10, 7, a, 2.6, 1.5, 1.8) + r(38, -9, 7, 5, a);
+      [[-26, 4, 10], [24, 4, 12], [32, 2, 10], [46, 6, 12]].forEach(([x, y, h]) => o += cipres(x, y, h, '#2F4F2F'));
+      // Albaicín en primer plano
+      [[-62, 44, 14, 12], [-48, 48, 12, 10], [-36, 42, 13, 14], [-22, 47, 12, 10], [-10, 44, 14, 13], [4, 48, 12, 10], [16, 43, 13, 14], [30, 47, 12, 10], [42, 44, 14, 13], [54, 48, 10, 10]].forEach(([x, y, w, h]) => {
+        o += r(x, y, w, h + 10, '#F8F3EA') + r(x - 0.4, y - 1.6, w + 0.8, 2.2, '#C8643B') + r(x + w * .3, y + 4, w * .2, 3, '#8C6A4A');
+      });
+      o += cipres(-30, 44, 14, '#2F4F2F') + cipres(36, 46, 12, '#2F4F2F');
+      o += mariposa(-36, -42, 12, '#E4B547', -8);
       return o;
     },
     paisaje() {
       let o = '';
-      o += p('M0 20 L14 10 L22 14 L36 4 L50 12 L62 8 L78 16 L92 10 L110 14 L126 6 L142 13 L160 9 L176 15 L190 11 L200 14 L200 31 L0 31Z', 'currentColor', 'opacity=".35"');
-      o += r(10, 22, 80, 6, 'currentColor') + r(14, 15, 8, 9, 'currentColor') + r(44, 13, 10, 11, 'currentColor') + r(70, 18, 7, 6, 'currentColor');
-      o += almenas(14, 15, 8, 'currentColor', 2.2, 1.2, 1.5) + almenas(44, 13, 10, 'currentColor', 2.4, 1.2, 1.5);
-      [[6, 31, 14], [96, 31, 13], [104, 31, 11], [150, 31, 15]].forEach(([x, y, h]) => o += cipres(x, y, h, 'currentColor'));
-      // Albaicín (der.)
-      [[118, 23, 8, 8], [127, 21, 7, 10], [135, 24, 9, 7], [160, 22, 8, 9], [169, 20, 9, 11], [179, 24, 8, 7]].forEach(([x, y, w, h]) => o += r(x, y, w, h, 'currentColor', 'opacity=".8"'));
+      o += p('M0 20 L14 10 L22 14 L36 4 L50 12 L62 8 L78 16 L92 10 L110 14 L126 6 L142 13 L160 9 L176 15 L190 11 L200 14 L200 31 L0 31Z', 'currentColor', 'opacity=".3"');
+      // Alhambra (izq.)
+      o += r(10, 20, 80, 5, 'currentColor') + r(12, 13, 8, 8, 'currentColor') + r(46, 10, 10, 11, 'currentColor') + r(70, 15, 6, 6, 'currentColor');
+      o += almenas(12, 13, 8, 'currentColor', 2.2, 1.2, 1.5) + almenas(46, 10, 10, 'currentColor', 2.4, 1.2, 1.5);
+      [[6, 31, 14], [96, 31, 13]].forEach(([x, y, h]) => o += cipres(x, y, h, 'currentColor'));
+      // Patio y Fuente de los Leones (der.)
+      for (let x = 112; x < 196; x += 7) o += r(x, 14, 0.9, 17, 'currentColor') + p(`M${x} 14 Q${x + 3.5} 9.6 ${x + 7} 14 L${x + 7} 12 L${x} 12Z`, 'currentColor');
+      o += r(110, 10, 88, 2.4, 'currentColor');
+      o += e(154, 22.4, 11, 1.8, 'currentColor') + r(152.6, 22.6, 2.8, 4, 'currentColor') + e(154, 17.6, 3.4, 0.9, 'currentColor') + r(153.4, 17.8, 1.2, 4.4, 'currentColor');
+      o += s('M154 16 Q152 13 150 16 M154 16 Q156 13 158 16', 'currentColor', 0.4);
+      for (let i = 0; i < 7; i++) {
+        const x = 141 + i * 4.4;
+        o += r(x - 1.6, 27, 3.2, 2.6, 'currentColor', 'rx="1"') + c(x + (i < 3 ? -1.4 : i > 3 ? 1.4 : 0), 26.6, 1.3, 'currentColor') + r(x - 1.4, 29, 0.7, 2, 'currentColor') + r(x + 0.7, 29, 0.7, 2, 'currentColor');
+      }
+      o += r(140, 30, 28, 1.4, 'currentColor');
       o += r(0, 31, 200, 9, 'currentColor', 'opacity=".5"');
       return o;
     }
@@ -359,33 +432,62 @@
 
 
   S.andorra = {
-    tema: { tinta: '#9A5B2B', papel: '#F8F4EE', acento: '#D9822B', fondo: '#EBDCC9' },
+    tema: { tinta: '#3C4A5C', papel: '#F3F5F8', acento: '#E9B949', fondo: '#D7DFEA' },
+    // la calle de tiendas (Meritxell) con las montañas nevadas al fondo
     arte() {
-      let o = r(-62, -62, 124, 124, '#F3E3CF');
-      o += p('M-62 -8 L-38 -36 L-24 -24 L-2 -46 L18 -28 L36 -40 L62 -14 L62 20 L-62 20Z', '#8794AD');
-      o += p('M-44 -29 L-38 -36 L-32 -31 L-35 -29.5 L-40 -30.5Z', '#FFFFFF') + p('M-9 -39 L-2 -46 L5 -39.5 L1 -37.5 L-4 -39Z', '#FFFFFF') + p('M31 -35.5 L36 -40 L41 -35 L38 -34 L34 -35Z', '#FFFFFF');
-      o += p('M-62 6 Q-30 -14 2 -6 Q30 0 62 -8 L62 62 L-62 62Z', '#7D8B5E');
-      // bosque de otoño
-      [[-50, 10, 8, '#D9822B'], [-38, 6, 7, '#E8B33A'], [-56, 22, 7, '#B5452B'], [-44, 20, 8, '#E8B33A'], [-30, 16, 7, '#D9822B'], [44, 8, 7, '#B5452B'], [54, 14, 8, '#D9822B'], [46, 22, 6, '#E8B33A']].forEach(([x, y, k, f]) => o += r(x - 0.8, y, 1.6, k, '#5B3B22') + c(x, y, k, f));
-      [[-22, 8, 16], [56, 2, 14]].forEach(([x, y, h]) => o += p(`M${x} ${y - h} L${x + h / 3} ${y} L${x - h / 3} ${y}Z`, '#3F5B3A'));
-      // iglesia románica con campanario lombardo
-      const st = '#D8C3A3', sh = '#BFA47F', sl = '#4A4F5A', dk = '#5A4632';
-      o += r(0, -4, 30, 18, st) + p('M-2 -4 L15 -14 L32 -4Z', sl) + p('M30 14 L30 0 Q38 0 38 7 L38 14Z', sh) + p('M30 0 Q38 0 38 7 L30 7Z', sl);
-      o += r(-12, -36, 13, 50, st) + r(-3, -36, 4, 50, sh) + p('M-13 -36 L-5.5 -44 L2 -36Z', sl);
-      [-30, -21, -12].forEach(y => o += r(-9.5, y, 2.6, 5, dk, 'rx="1.3"') + r(-5.6, y, 2.6, 5, dk, 'rx="1.3"'));
-      o += r(12, 4, 5, 10, dk, 'rx="2.5"');
-      // río y puente románico
-      o += p('M-62 34 Q-20 26 10 34 Q40 42 62 32 L62 62 L-62 62Z', '#5C8FB0');
-      o += s(ola(-58, 62, 48, 1.4, 10), '#9CC0D6', 1.1);
-      o += p('M-46 38 Q-24 14 0 38 L-5 38 Q-24 22 -41 38Z', st);
-      o += mariposa(22, -46, 12, '#E8B33A', 12);
+      let o = r(-62, -62, 124, 124, '#D7E8F4');
+      // montañas nevadas
+      o += p('M-62 -4 L-44 -30 L-34 -22 L-16 -46 L0 -30 L14 -42 L34 -20 L46 -30 L62 -12 L62 12 L-62 12Z', '#93A8C6');
+      o += p('M-51 -20 L-44 -30 L-37 -24 L-40 -21.5 L-43.5 -24 L-47 -19Z', '#FFFFFF');
+      o += p('M-27 -32 L-16 -46 L-5 -33 L-9 -30 L-13 -34 L-17 -29 L-21 -33Z', '#FFFFFF');
+      o += p('M5 -32 L14 -42 L24 -30 L20 -29 L16 -33 L12 -29.5Z', '#FFFFFF') + p('M39 -21 L46 -30 L54 -19 L50 -19 L46 -22 L43 -18.5Z', '#FFFFFF');
+      o += p('M-62 6 Q-40 -6 -20 0 Q0 -4 20 0 Q40 -6 62 6 L62 16 L-62 16Z', '#6E8C7A');
+      // Caldea al fondo de la calle
+      o += p('M-5 8 L0 -16 L5 8Z', '#BFD9EA') + s('M0 -16 L-2.2 8 M0 -16 L2.2 8 M-3.6 0 H3.6 M-2.4 -6 H2.4', '#8FB3CC', .5);
+      // calle en perspectiva (punto de fuga en 0,8)
+      const V = 8, g = 54 / 40;                       // línea de suelo: y = V - g*x (x<0)
+      const yb = x => V + g * Math.abs(x);
+      const yt = (x, k) => V - g * k * Math.abs(x);
+      o += p(`M-22 62 L22 62 L2 ${V} L-2 ${V}Z`, '#6B7280');
+      o += p(`M-40 62 L-22 62 L-2 ${V} L-3 ${V}Z`, '#D6D0C6') + p(`M40 62 L22 62 L2 ${V} L3 ${V}Z`, '#D6D0C6');
+      [[0, 52, 1.6, 7], [0, 38, 1.1, 5], [0, 27, .8, 3.4], [0, 19, .5, 2.2]].forEach(([x, y, w, h]) => o += r(x - w / 2, y, w, h, '#F2EFE8'));
+      const edificios = [
+        [-62, -40, 1.25, '#F1EEE8', '#C9D7E6'], [-40, -26, 1.55, '#7FA6C9', '#D9E7F3'], [-26, -16, 1.15, '#D9A066', '#F3E3CB'],
+        [-16, -10, 1.6, '#4A5468', '#9DB4CF'], [-10, -6.4, 1.2, '#E9E4DA', '#C9D7E6'], [-6.4, -3.6, 1.4, '#B85C4A', '#F3D7C8']
+      ];
+      const fachada = (xa, xb, k, f, vidrio, lado) => {
+        const sx = lado; let h = '';
+        const P1 = [sx * xa, yb(xa)], P2 = [sx * xb, yb(xb)], P3 = [sx * xb, yt(xb, k)], P4 = [sx * xa, yt(xa, k)];
+        h += `<path d="M${P1} L${P2} L${P3} L${P4}Z" fill="${f}"/>`;
+        // ventanas: bandas horizontales que fugan al punto
+        for (let q = 0.32; q < 0.95; q += 0.18) {
+          const a = x => yb(x) - (yb(x) - yt(x, k)) * q, b2 = x => yb(x) - (yb(x) - yt(x, k)) * (q + 0.09);
+          const xa2 = xa + (xb - xa) * 0.08, xb2 = xb - (xb - xa) * 0.08;
+          h += `<path d="M${sx * xa2},${a(xa2)} L${sx * xb2},${a(xb2)} L${sx * xb2},${b2(xb2)} L${sx * xa2},${b2(xa2)}Z" fill="${vidrio}" opacity=".9"/>`;
+        }
+        // escaparate iluminado y toldo
+        const e1 = x => yb(x) - (yb(x) - yt(x, k)) * 0.04, e2 = x => yb(x) - (yb(x) - yt(x, k)) * 0.2;
+        h += `<path d="M${sx * xa},${e1(xa)} L${sx * xb},${e1(xb)} L${sx * xb},${e2(xb)} L${sx * xa},${e2(xa)}Z" fill="#F7D774"/>`;
+        const t1 = x => yb(x) - (yb(x) - yt(x, k)) * 0.2, t2 = x => yb(x) - (yb(x) - yt(x, k)) * 0.25;
+        h += `<path d="M${sx * xa},${t1(xa)} L${sx * xb},${t1(xb)} L${sx * xb},${t2(xb)} L${sx * xa},${t2(xa)}Z" fill="${lado < 0 ? '#C0392B' : '#2D6A8F'}"/>`;
+        return h;
+      };
+      edificios.forEach(([xa, xb, k, f, vid]) => { o += fachada(xa, xb, k, f, vid, 1); });
+      [[-62, -42, 1.35, '#E7E1D6', '#C9D7E6'], [-42, -27, 1.2, '#3F4A5E', '#9DB4CF'], [-27, -17, 1.6, '#F0C27B', '#FBEBD0'], [-17, -10, 1.15, '#9DB7CC', '#E1EDF6'], [-10, -6, 1.5, '#E9E4DA', '#C9D7E6'], [-6, -3.4, 1.2, '#7C8796', '#D9E3EE']]
+        .forEach(([xa, xb, k, f, vid]) => { o += fachada(-xb, -xa, k, f, vid, 1); });
+      // farolas
+      [[-30, 1], [30, 1], [-14, .55], [14, .55]].forEach(([x, k]) => o += s(`M${x} ${yb(x) - 2} L${x} ${yb(x) - 2 - 16 * k}`, '#3C4A5C', .9 * k) + c(x, yb(x) - 2 - 16 * k, 1.4 * k, '#F7D774'));
+      // nosotros, de compras
+      o += c(-30, 44, 1.6, '#3B3127') + r(-31.3, 45.6, 2.6, 7, '#3B3127', 'rx="1.2"') + r(-34.2, 49, 2.4, 3, '#E9B949') ;
+      o += c(-25.6, 44.4, 1.6, '#3B3127') + r(-26.9, 46, 2.6, 6.8, '#3B3127', 'rx="1.2"') + r(-24, 49.2, 2.4, 3, '#C0392B');
+      o += mariposa(26, -50, 11, '#E9B949', 10);
       return o;
     },
     paisaje() {
       let o = '';
       o += p('M0 22 L16 8 L28 14 L44 2 L60 12 L76 6 L92 16 L108 6 L124 12 L140 2 L158 12 L176 6 L200 16 L200 31 L0 31Z', 'currentColor', 'opacity=".35"');
-      o += r(30, 18, 14, 13, 'currentColor') + p('M29 18 L37 13 L45 18Z', 'currentColor') + r(24, 6, 6, 25, 'currentColor') + p('M23.5 6 L27 2 L30.5 6Z', 'currentColor');
-      [[8, 31, 5], [60, 31, 6], [70, 31, 5], [84, 31, 6]].forEach(([x, y, k]) => o += r(x - 0.5, y - k, 1, k, 'currentColor') + c(x, y - k, k * 0.8, 'currentColor', 'opacity=".8"'));
+      // edificios modernos de la calle de tiendas
+      [[4, 14, 10], [15, 10, 8], [24, 16, 12], [37, 12, 9], [47, 18, 10], [58, 12, 8], [67, 15, 11], [79, 11, 8]].forEach(([x, h, w]) => o += r(x, 31 - h, w - 0.8, h, 'currentColor', 'opacity=".8"'));
       // Caldea (der.)
       o += p('M140 31 L150 31 L150 22 L156 2 L162 22 L162 31 L172 31 L172 26 Q156 18 140 26Z', 'currentColor');
       [[120, 31, 6], [186, 31, 7], [194, 31, 5]].forEach(([x, y, k]) => o += p(`M${x} ${y - k * 2.4} L${x + k * 0.7} ${y} L${x - k * 0.7} ${y}Z`, 'currentColor'));
@@ -395,43 +497,44 @@
   };
 
   S.madrid = {
-    tema: { tinta: '#A3213A', papel: '#FAF3F1', acento: '#4C7A3A', fondo: '#EED3D3' },
+    tema: { tinta: '#A3213A', papel: '#FAF3F1', acento: '#F7D046', fondo: '#EED3D3', corona: true },
+    // Gran Vía de noche: el edificio Carrión con su cartel luminoso
     arte() {
-      let o = r(-62, -62, 124, 124, '#CFE3F5');
-      // las siete estrellas de la bandera
-      for (let i = 0; i < 7; i++) { const a = Math.PI * (1.18 + i * 0.105); o += starPath(52 * Math.cos(a) + 6, 52 * Math.sin(a) + 22, 2.6, '#A3213A'); }
-      // Puerta de Alcalá
-      const pa = '#EADCC4', ps = '#CDBB9C', dk = '#8C7A5E';
-      o += r(-54, -12, 108, 30, pa) + r(-56, -16, 112, 5, ps) + p('M-18 -16 L0 -28 L18 -16Z', pa) + r(-6, -32, 12, 6, ps);
-      [-30, -12, 6].forEach(x => o += p(`M${x} 18 L${x} 0 Q${x + 6} -8 ${x + 12} 0 L${x + 12} 18Z`, '#9FC0DD'));
-      [-48, 38].forEach(x => o += r(x, 0, 10, 18, '#9FC0DD'));
-      [-36, -18, 0, 18, 36].forEach(x => o += r(x - 1, -10, 2, 28, dk, 'opacity=".35"'));
-      // suelo
-      o += r(-62, 18, 124, 44, '#E9D6B8');
-      // madroño
-      o += p('M22 44 L26 44 L26 10 Q30 2 34 -2 L32 -4 Q26 2 24 8 Q20 0 14 -4 L12 -2 Q20 6 22 12Z', '#6B4A2B');
-      [[24, -10, 16], [10, -4, 11], [38, -4, 11], [26, 4, 10]].forEach(([x, y, k]) => o += c(x, y, k, '#4C7A3A'));
-      [[16, -12], [28, -16], [36, -6], [20, 0], [8, -6], [32, 4], [42, -12], [26, -4]].forEach(([x, y]) => o += c(x, y, 1.9, '#D7263D'));
-      // el oso
-      const os = '#5A3A22';
-      o += e(8, 26, 8, 13, os, 'transform="rotate(12 8 26)"');
-      o += c(11, 10, 6.2, os) + c(7.5, 5, 2.2, os) + c(14, 5, 2.2, os) + e(16.5, 11.5, 3, 2.2, os);
-      o += s('M12 18 L22 10', os, 4.2) + s('M10 22 L22 18', os, 4);
-      o += r(2, 36, 5, 8, os, 'rx="2"') + r(10, 36, 5, 8, os, 'rx="2"');
-      o += r(-6, 44, 40, 7, '#C9BFAE') + r(-4, 51, 36, 11, '#B7AC98');
-      o += mariposa(-38, 34, 14, '#E4B547', -12);
+      let o = r(-62, -62, 124, 124, '#2E3560');
+      [[-48, -40], [-30, -52], [40, -46], [52, -30], [-54, -22], [30, -56]].forEach(([x, y]) => o += c(x, y, .8, '#F4E7B0'));
+      // edificios del fondo
+      o += r(-62, -24, 20, 86, '#3E4675') + r(44, -30, 18, 92, '#3E4675') + p('M-48 -24 Q-44 -34 -40 -24Z', '#3E4675');
+      // alas a los lados (Gran Vía y Jacometrezo)
+      o += p('M-60 -14 L-15 -26 L-15 62 L-60 62Z', '#D8C3A0') + p('M15 -26 L60 -14 L60 62 L15 62Z', '#C9B391');
+      for (let k = 0; k < 7; k++) {
+        const y0 = -10 + k * 7.5;
+        for (let x = -56; x < -18; x += 6) o += r(x, y0 - (x + 60) * 0.26 + 0 * k, 3, 3.6, (x + k) % 3 ? '#F6D77A' : '#8C7B62');
+        for (let x = 20; x < 58; x += 6) o += r(x, y0 - (60 - x) * 0.26, 3, 3.6, (x + k) % 4 ? '#F6D77A' : '#7E6E56');
+      }
+      // torre redondeada del edificio Carrión
+      o += p('M-16 -30 Q0 -35 16 -30 L16 62 L-16 62Z', '#E8D6B6');
+      [-11, -5, 1, 7].forEach((x, j) => { o += r(x, -24, 3.2, 66, '#B39A74'); for (let y = -22; y < 40; y += 6) o += r(x + .5, y, 2.2, 3.4, (y + j * 6) % 18 ? '#F6D77A' : '#8C7B62'); });
+      o += r(-12, -42, 24, 10, '#E8D6B6') + r(-8, -48, 16, 6, '#DCC8A6') + r(-4, -52, 8, 4, '#DCC8A6') + s('M0 -52 L0 -60', '#DCC8A6', 1);
+      // el cartel luminoso
+      o += r(-30, -42, 60, 12, '#191C30', 'rx="1.6"') + r(-30, -42, 60, 12, 'none', 'rx="1.6" stroke="#F7D046" stroke-width=".5" opacity=".6"');
+      o += `<text x="0" y="-33" text-anchor="middle" font-family="Script, cursive" font-weight="700" font-size="10" fill="none" stroke="#F7D046" stroke-width="1.8" opacity=".35">Schweppes</text>`;
+      o += `<text x="0" y="-33" text-anchor="middle" font-family="Script, cursive" font-weight="700" font-size="10" fill="#FBE27A">Schweppes</text>`;
+      // calle con estelas de luz
+      o += r(-62, 46, 124, 16, '#24273D');
+      o += s('M-62 50 Q0 46.5 62 50', '#F6D77A', 1.3) + s('M-62 54 Q0 51 62 54.5', '#E5484D', 1.3) + s('M-62 58 Q0 55.5 62 58.5', '#FFFFFF', .8, 'opacity=".7"');
+      o += mariposa(-38, -40, 12, '#E4B547', -12);
       return o;
     },
     paisaje() {
       let o = '';
-      // Puerta de Alcalá (izq.)
-      o += r(18, 16, 40, 15, 'currentColor') + p('M30 16 L38 10 L46 16Z', 'currentColor');
-      // Metrópolis
-      o += r(72, 14, 10, 17, 'currentColor') + p('M72 14 Q77 4 82 14Z', 'currentColor') + s('M77 6 L77 2', 'currentColor', 0.6);
-      o += r(0, 22, 12, 9, 'currentColor', 'opacity=".7"') + r(86, 20, 12, 11, 'currentColor', 'opacity=".7"');
-      // Torres KIO y estadio (der.)
-      o += p('M112 31 L116 8 L123 8 L119 31Z', 'currentColor') + p('M138 31 L134 8 L141 8 L145 31Z', 'currentColor');
-      o += p('M154 31 L156 22 Q176 14 196 22 L198 31Z', 'currentColor') + s('M156 22 Q176 18 196 22', 'currentColor', 0.6);
+      // Gran Vía: Metrópolis y edificio Carrión (izq.)
+      o += r(0, 20, 14, 11, 'currentColor', 'opacity=".7"') + r(16, 14, 10, 17, 'currentColor') + p('M16 14 Q21 4 26 14Z', 'currentColor') + s('M21 6 L21 1', 'currentColor', 0.6);
+      o += r(30, 18, 12, 13, 'currentColor', 'opacity=".7"') + r(46, 8, 12, 23, 'currentColor') + r(48, 4, 8, 4, 'currentColor') + r(44, 5, 16, 3, 'currentColor');
+      o += r(62, 16, 12, 15, 'currentColor', 'opacity=".7"') + r(78, 12, 10, 19, 'currentColor', 'opacity=".85"') + r(90, 18, 10, 13, 'currentColor', 'opacity=".7"');
+      // Puerta de Alcalá, Torres KIO y estadio (der.)
+      o += r(102, 20, 26, 11, 'currentColor') + p('M110 20 L115 16 L120 20Z', 'currentColor');
+      o += p('M134 31 L138 8 L145 8 L141 31Z', 'currentColor') + p('M158 31 L154 8 L161 8 L165 31Z', 'currentColor');
+      o += p('M170 31 L172 23 Q186 16 198 23 L200 31Z', 'currentColor');
       o += r(0, 31, 200, 9, 'currentColor', 'opacity=".5"');
       return o;
     }
