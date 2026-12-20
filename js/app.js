@@ -167,7 +167,7 @@
       <div class="interior-in">
         <div class="marca-agua">${mariposaSVG('rgba(110,30,46,.10)', 'rgba(110,30,46,.12)')}</div>
         <p class="ruego-cab">Este pasaporte</p>
-        <p class="ruego">reúne las ciudades que Marina y Dani han visitado juntos. Cada ciudad tiene su sello y una marca de entrada por cada visita, con el mes y el año. Las páginas que quedan libres son para los próximos viajes.</p>
+        <p class="ruego">reúne las ciudades que Marina y Dani han visitado juntos.</p>
         <p class="ruego-firma">Expedido el 8 de diciembre de 2025</p>
       </div></div>`, 'Portada');
 
@@ -259,24 +259,26 @@
     if (!lomo || !flip) return;
     const n = paginas.length, i = flip.getCurrentPageIndex();
     const u = anchoPag / 100, pw = anchoPag, ph = altoPag;
+    // con el pasaporte cerrado solo se ve la tapa, que es más grande que las hojas y las tapa
+    if (i === 0 || i >= n - 1) { lomo.innerHTML = ''; return; }
     const f = Math.min(1, Math.max(0, i / (n - 1)));
-    const max = 2.4 * u, min = 0.35 * u, b = 1.0 * u;
+    const paso = Math.max(1.2, 0.32 * u), maxCapas = 8, b = 1.0 * u, r = 2.6 * u;
     let mitades;
-    if (!modo) mitades = [['der', 0, i === 0 ? min + max : min + (1 - f) * max]];
-    else if (i === 0) mitades = [['der', pw, min + max]];
-    else if (i >= n - 1) mitades = [['izq', 0, min + max]];
-    else mitades = [['izq', 0, min + f * max], ['der', pw, min + (1 - f) * max]];
+    if (!modo) mitades = [['der', 0, 1 + (1 - f) * (maxCapas - 1)]];
+    else mitades = [['izq', 0, 1 + f * (maxCapas - 1)], ['der', pw, 1 + (1 - f) * (maxCapas - 1)]];
     let h = '';
-    mitades.forEach(([lado, x0, t]) => {
-      const abajo = t * 0.75;
-      const izq = lado === 'izq';
-      const r = 2.6 * u;
+    mitades.forEach(([lado, x0, capas]) => {
+      const k = Math.round(capas), izq = lado === 'izq', sx = izq ? -1 : 1;
+      const t = k * paso, abajo = k * paso * 0.7;
       const rad = izq ? `${r}px 0 0 ${r}px` : `0 ${r}px ${r}px 0`;
-      // tapa (cartón forrado)
+      // tapa (cartón forrado), un poco más grande que el bloque de hojas
       h += `<div class="l-tapa" style="left:${(izq ? x0 - t - b : x0).toFixed(1)}px;top:${(-b * 0.5).toFixed(1)}px;width:${(pw + t + b).toFixed(1)}px;height:${(ph + abajo + b * 1.5).toFixed(1)}px;border-radius:${rad}"></div>`;
-      // hojas: lado y parte de abajo
-      h += `<div class="l-hojas-lado" style="left:${(izq ? x0 - t : x0 + pw - r).toFixed(1)}px;top:${(r * 0.3).toFixed(1)}px;width:${(t + r).toFixed(1)}px;height:${(ph + abajo - r * 0.3).toFixed(1)}px;border-radius:${rad}"></div>`;
-      h += `<div class="l-hojas-abajo" style="left:${(izq ? x0 - t * 0.6 : x0).toFixed(1)}px;top:${(ph - r).toFixed(1)}px;width:${(pw + t * 0.6).toFixed(1)}px;height:${(abajo + r).toFixed(1)}px;border-radius:${izq ? `0 0 0 ${r}px` : `0 0 ${r}px 0`}"></div>`;
+      // hojas apiladas: cada una asoma un poco por el canto y por abajo, con las esquinas redondeadas
+      for (let c = k; c >= 1; c--) {
+        const dx = sx * c * paso, dy = c * paso * 0.7;
+        const tono = c % 2 ? '#F6EEDD' : '#EFE5D0';
+        h += `<div class="l-hoja" style="left:${(x0 + dx).toFixed(1)}px;top:${dy.toFixed(1)}px;width:${pw}px;height:${ph}px;border-radius:${rad};background:${tono}"></div>`;
+      }
     });
     lomo.innerHTML = h;
   }

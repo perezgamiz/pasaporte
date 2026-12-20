@@ -56,7 +56,7 @@ window.PASAPORTE = {
     {
       id: 'malaga', nombre: 'Málaga', region: 'Andalucía', pais: 'España', codigo: 'AGP',
       visitas: ['2026-07'],
-      fotos: ['fotos/malaga-1.jpg', 'fotos/malaga-2.jpg']
+      fotos: []
     },
     {
       id: 'granada', nombre: 'Granada', region: 'Andalucía', pais: 'España', codigo: 'GRX',

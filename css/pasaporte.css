@@ -147,8 +147,7 @@ body:not(.abierto) #etiqueta { font-style: italic; }
 #lomo { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 #book { z-index: 1; }
 .l-tapa { position: absolute; background: #561523 url(../img/cuero.png); background-size: 160px; box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 2px 5px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 255, 255, .05); transition: all .35s; }
-.l-hojas-lado { position: absolute; background: repeating-linear-gradient(to right, #f7f0e2 0, #f7f0e2 1.1px, #cbbd9f 1.1px, #cbbd9f 1.7px); box-shadow: inset -1px 0 2px rgba(0, 0, 0, .18); transition: all .35s; }
-.l-hojas-abajo { position: absolute; background: repeating-linear-gradient(to bottom, #f7f0e2 0, #f7f0e2 1.1px, #cbbd9f 1.1px, #cbbd9f 1.7px); box-shadow: inset 0 -1px 2px rgba(0, 0, 0, .18); transition: all .35s; }
+.l-hoja { position: absolute; box-shadow: 0 0 0 .6px rgba(120, 100, 70, .45), 0 .5px 1px rgba(0, 0, 0, .12); }
 .tapa-in { inset: 0; z-index: 2; }
 .tapa-in > * { position: absolute; left: 0; right: 0; text-align: center; }
 .tapa-borde { inset: 0; width: 100%; height: 100%; z-index: 2; filter: drop-shadow(0 calc(var(--u) * .15) 0 rgba(0, 0, 0, .4)); }

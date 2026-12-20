@@ -384,28 +384,44 @@
     arte() {
       let o = r(-62, -62, 124, 124, '#F6CFA8') + r(-62, -62, 124, 30, '#F3BE96');
       // Sierra Nevada
-      o += p('M-62 -12 L-46 -26 L-34 -20 L-14 -42 L4 -28 L20 -38 L40 -18 L52 -24 L62 -16 L62 8 L-62 8Z', '#8E9CC2');
-      o += p('M-52 -21 L-46 -26 L-38 -22.4 L-41 -20 L-45 -22 L-48 -19Z', '#FFFFFF');
-      o += p('M-26 -29 L-14 -42 L-2 -31 L-6 -28 L-10 -31 L-14 -27 L-19 -30 L-22 -27Z', '#FFFFFF');
-      o += p('M10 -31 L20 -38 L32 -26 L27 -25 L23 -29 L18 -26 L14 -29Z', '#FFFFFF') + p('M47 -21 L52 -24 L58 -19 L54 -18.5Z', '#FFFFFF');
-      // colina de la Sabika, alta y boscosa
-      o += p('M-62 34 Q-56 12 -44 4 Q-40 0 -36 0 L44 -2 Q54 0 58 8 Q62 14 62 20 L62 62 L-62 62Z', '#4E6B3C');
-      [[-50, 14], [-44, 22], [-56, 26], [-36, 10], [-30, 20], [-20, 12], [-8, 18], [6, 12], [18, 20], [30, 12], [44, 16], [54, 22], [40, 26], [-12, 26], [8, 26], [26, 28]].forEach(([x, y]) => o += c(x, y, 3.6, '#3F5A31'));
-      // la Alhambra: Alcazaba, palacios, Comares y torres de la muralla
-      const a = '#C66A44', as = '#A9553A', ac = '#D9946A', v = '#5A2418';
-      o += r(-40, -6, 86, 8, a) + r(-40, 0, 86, 2, as);
-      o += r(-46, -20, 13, 16, a) + almenas(-46, -20, 13, a, 3.4, 2, 2.4) + r(-36, -20, 3, 16, as) + r(-42, -14, 2, 3, v, 'rx="1"') + r(-38.6, -14, 2, 3, v, 'rx="1"');
-      o += r(-32, -14, 9, 10, a) + almenas(-32, -14, 9, a, 3, 1.8, 2.2);
-      o += r(-20, -12, 16, 8, ac) + r(-20, -12, 16, 1.4, as) + r(-17, -9, 1.6, 3, v) + r(-13, -9, 1.6, 3, v) + r(-9, -9, 1.6, 3, v);
-      o += r(-2, -24, 15, 20, a) + almenas(-2, -24, 15, a, 3.4, 2, 2.6) + r(10, -24, 3, 20, as) + r(2, -18, 2.2, 4, v, 'rx="1.1"') + r(6, -18, 2.2, 4, v, 'rx="1.1"');
-      o += r(16, -12, 8, 8, a) + almenas(16, -12, 8, a, 2.8, 1.6, 2) + r(28, -10, 7, 6, a) + almenas(28, -10, 7, a, 2.6, 1.5, 1.8) + r(38, -9, 7, 5, a);
-      [[-26, 4, 10], [24, 4, 12], [32, 2, 10], [46, 6, 12]].forEach(([x, y, h]) => o += cipres(x, y, h, '#2F4F2F'));
+      o += p('M-62 -6 L-46 -20 L-32 -14 L-12 -38 L4 -26 L20 -36 L40 -16 L52 -21 L62 -14 L62 6 L-62 6Z', '#8E9CC2');
+      o += p('M-62 -6 L-46 -20 L-32 -14 L-12 -38 L-12 6 L-62 6Z', '#9AA8CB', 'opacity=".6"');
+      o += p('M-51 -16 L-46 -20 L-39 -17 L-42 -15 L-45 -17 L-48 -14Z', '#FFFFFF');
+      o += p('M-24 -24 L-12 -38 L0 -29 L-4 -26 L-8 -29 L-12 -24 L-17 -27 L-20 -23Z', '#FFFFFF');
+      o += p('M12 -30 L20 -36 L31 -25 L26 -24 L22 -28 L17 -25 L14 -28Z', '#FFFFFF') + p('M47 -18 L52 -21 L58 -16.4 L54 -16Z', '#FFFFFF');
+      // la colina de la Sabika: una loma larga y boscosa sobre la que se asienta todo el recinto
+      o += p('M-62 13 Q-60 8 -52 7 L62 6 L62 62 L-62 62Z', '#4E6B3C');
+      o += p('M-62 30 Q-20 22 62 26 L62 62 L-62 62Z', '#45613A');
+      [[-54, 20], [-42, 26], [-30, 19], [-18, 24], [-6, 19], [6, 25], [18, 20], [30, 26], [42, 20], [54, 24], [-48, 32], [-24, 33], [0, 32], [24, 34], [48, 32]].forEach(([x, y], n) => o += c(x, y, n % 3 ? 3.4 : 4, n % 2 ? '#3F5A31' : '#57773F'));
+      o += '<g transform="translate(1 10) scale(1.15)">';
+      // la Alhambra (de izquierda a derecha): Alcazaba con la torre de la Vela, palacio de Carlos V, palacios nazaríes, torre de Comares y torres de la muralla
+      const a = '#C66A44', as = '#A3523A', ac = '#DDA27A', te = '#B4583A', v = '#5A2418';
+      const torre = (x, w, top, col = a) => r(x, top, w, -top + 1, col) + almenas(x, top, w, col, w > 9 ? 3.2 : 2.6, w > 9 ? 1.9 : 1.6, 2.2) + r(x + w - w * 0.22, top, w * 0.22, -top + 1, as);
+      // muralla corrida
+      o += r(-50, -9, 110, 10, a) + almenas(-50, -9, 110, a, 3.4, 2, 2.2) + r(-50, -3, 110, 1.2, as);
+      // Alcazaba
+      o += torre(-51, 13, -24) + r(-47, -18, 2, 3.4, v, 'rx="1"') + r(-43, -18, 2, 3.4, v, 'rx="1"');
+      o += p('M-46.5 -26.2 L-46.5 -31 Q-44 -34 -41.5 -31 L-41.5 -26.2Z', ac) + c(-44, -29.4, 1.2, '#7A5A2A') + s('M-39 -26.2 L-39 -36', '#5A2418', .7) + p('M-39 -36 L-34.6 -34.6 L-39 -33.2Z', '#D33A3A');
+      o += torre(-35, 8, -21) + r(-32.2, -15, 1.8, 3, v, 'rx=".9"');
+      // palacio de Carlos V (bloque cuadrado más claro)
+      o += r(-24, -17, 22, 17, ac) + r(-24, -17, 22, 1.6, as) + r(-24, -6, 22, 1, as);
+      [-21, -16, -11, -6].forEach(x => o += r(x, -14, 1.8, 3, v) + r(x, -4.6, 1.8, 3, v));
+      // palacios nazaríes: tejados
+      o += p('M0 -9 L4 -14 L12 -14 L14 -9Z', te) + p('M-2 -9 H16 V0 H-2Z', a);
+      // torre de Comares, la más alta
+      o += torre(13, 13, -31) + r(16, -26, 2.2, 4, v, 'rx="1.1"') + r(20.4, -26, 2.2, 4, v, 'rx="1.1"') + r(18, -16, 2, 3, v, 'rx="1"');
+      // torres de la muralla hacia el Generalife
+      o += torre(31, 8, -17) + torre(43, 7, -15) + torre(54, 7, -13);
+      // árboles delante, para que el recinto se asiente en la loma
+      for (let x = -60; x <= 62; x += 6.4) o += e(x, 1.6 + ((x * 7) % 3 + 3) % 3 * 0.6, 4.6, 3.6, Math.round(x) % 2 ? '#3F5A31' : '#4A6837');
+      [[-56, 3, 13], [-28, 4, 11], [8, 4, 12], [28, 3, 13], [40, 4, 10]].forEach(([x, y, h]) => o += cipres(x, y, h, '#2F4F2F'));
+      o += '</g>';
       // Albaicín en primer plano
       [[-62, 44, 14, 12], [-48, 48, 12, 10], [-36, 42, 13, 14], [-22, 47, 12, 10], [-10, 44, 14, 13], [4, 48, 12, 10], [16, 43, 13, 14], [30, 47, 12, 10], [42, 44, 14, 13], [54, 48, 10, 10]].forEach(([x, y, w, h]) => {
         o += r(x, y, w, h + 10, '#F8F3EA') + r(x - 0.4, y - 1.6, w + 0.8, 2.2, '#C8643B') + r(x + w * .3, y + 4, w * .2, 3, '#8C6A4A');
       });
       o += cipres(-30, 44, 14, '#2F4F2F') + cipres(36, 46, 12, '#2F4F2F');
-      o += mariposa(-36, -42, 12, '#E4B547', -8);
+      o += mariposa(-30, -40, 11, '#E4B547', -8);
       return o;
     },
     paisaje() {
@@ -498,31 +514,51 @@
 
   S.madrid = {
     tema: { tinta: '#A3213A', papel: '#FAF3F1', acento: '#F7D046', fondo: '#EED3D3', corona: true },
-    // Gran Vía de noche: el edificio Carrión con su cartel luminoso
+    // la Puerta de Alcalá al atardecer, con los árboles del Retiro detrás
     arte() {
-      let o = r(-62, -62, 124, 124, '#2E3560');
-      [[-48, -40], [-30, -52], [40, -46], [52, -30], [-54, -22], [30, -56]].forEach(([x, y]) => o += c(x, y, .8, '#F4E7B0'));
-      // edificios del fondo
-      o += r(-62, -24, 20, 86, '#3E4675') + r(44, -30, 18, 92, '#3E4675') + p('M-48 -24 Q-44 -34 -40 -24Z', '#3E4675');
-      // alas a los lados (Gran Vía y Jacometrezo)
-      o += p('M-60 -14 L-15 -26 L-15 62 L-60 62Z', '#D8C3A0') + p('M15 -26 L60 -14 L60 62 L15 62Z', '#C9B391');
-      for (let k = 0; k < 7; k++) {
-        const y0 = -10 + k * 7.5;
-        for (let x = -56; x < -18; x += 6) o += r(x, y0 - (x + 60) * 0.26 + 0 * k, 3, 3.6, (x + k) % 3 ? '#F6D77A' : '#8C7B62');
-        for (let x = 20; x < 58; x += 6) o += r(x, y0 - (60 - x) * 0.26, 3, 3.6, (x + k) % 4 ? '#F6D77A' : '#7E6E56');
-      }
-      // torre redondeada del edificio Carrión
-      o += p('M-16 -30 Q0 -35 16 -30 L16 62 L-16 62Z', '#E8D6B6');
-      [-11, -5, 1, 7].forEach((x, j) => { o += r(x, -24, 3.2, 66, '#B39A74'); for (let y = -22; y < 40; y += 6) o += r(x + .5, y, 2.2, 3.4, (y + j * 6) % 18 ? '#F6D77A' : '#8C7B62'); });
-      o += r(-12, -42, 24, 10, '#E8D6B6') + r(-8, -48, 16, 6, '#DCC8A6') + r(-4, -52, 8, 4, '#DCC8A6') + s('M0 -52 L0 -60', '#DCC8A6', 1);
-      // el cartel luminoso
-      o += r(-30, -42, 60, 12, '#191C30', 'rx="1.6"') + r(-30, -42, 60, 12, 'none', 'rx="1.6" stroke="#F7D046" stroke-width=".5" opacity=".6"');
-      o += `<text x="0" y="-33" text-anchor="middle" font-family="Script, cursive" font-weight="700" font-size="10" fill="none" stroke="#F7D046" stroke-width="1.8" opacity=".35">Schweppes</text>`;
-      o += `<text x="0" y="-33" text-anchor="middle" font-family="Script, cursive" font-weight="700" font-size="10" fill="#FBE27A">Schweppes</text>`;
-      // calle con estelas de luz
-      o += r(-62, 46, 124, 16, '#24273D');
-      o += s('M-62 50 Q0 46.5 62 50', '#F6D77A', 1.3) + s('M-62 54 Q0 51 62 54.5', '#E5484D', 1.3) + s('M-62 58 Q0 55.5 62 58.5', '#FFFFFF', .8, 'opacity=".7"');
-      o += mariposa(-38, -40, 12, '#E4B547', -12);
+      // cielo de atardecer madrileño
+      let o = r(-62, -62, 124, 124, '#C98AA0');
+      o += r(-62, -44, 124, 20, '#E39C98') + r(-62, -26, 124, 18, '#F2B394') + r(-62, -10, 124, 40, '#F8CFA0');
+      o += c(38, -16, 15, '#FBD9A6') + c(38, -16, 10, '#FDE7B8');
+      o += p('M-62 -48 Q-36 -52 -14 -46 Q-36 -44 -62 -45Z', '#F2B6A6', 'opacity=".8"') + p('M14 -36 Q38 -42 62 -37 Q38 -34 14 -34Z', '#F6C6A4', 'opacity=".8"');
+      // árboles del Retiro
+      const arb = '#5F7F59', arb2 = '#4C6B4B';
+      [[-56, 0, 9], [-44, -3, 10], [-32, 0, 8], [-20, -2, 9], [20, -2, 9], [32, 0, 8], [44, -3, 10], [56, 0, 9]].forEach(([x, y, k], n) => o += e(x, y, k, k * 0.8, n % 2 ? arb : arb2));
+      o += r(-62, 0, 124, 30, arb2);
+      // la puerta
+      o += '<g transform="translate(0 1) scale(1.12)">';
+      const pi = '#EFE3CB', so = '#D6C4A2', os = '#B49C78', cl = '#FAF2E2', hueco = '#FBE2B2';
+      o += r(-52, -6, 104, 36, pi);
+      o += r(-52, 25, 104, 5, so) + r(-52, 25, 104, .8, os);
+      // cornisa
+      o += r(-55, -10, 110, 4.2, cl) + r(-55, -5.8, 110, 1.4, os) + r(-53, -4.4, 106, 1, so);
+      // ático con la inscripción y el escudo con las figuras
+      o += r(-17, -22, 34, 12, pi) + r(-17, -12, 34, 2, so) + r(-19, -24, 38, 2.6, cl) + r(-19, -21.6, 38, .9, os);
+      o += r(-13, -19.5, 26, 5.4, so) + s('M-10 -17.6 H10 M-8 -15.4 H8', os, .7);
+      o += p('M-19 -24 Q-15 -31 -8 -31.6 L-6 -24Z', pi) + p('M19 -24 Q15 -31 8 -31.6 L6 -24Z', so);
+      o += p('M-6 -24 L-6 -33 Q0 -37.5 6 -33 L6 -24Z', so) + p('M-3.6 -26 L-3.6 -32 Q0 -34.4 3.6 -32 L3.6 -26 Q0 -24 -3.6 -26Z', '#C9A86A');
+      o += r(-4, -38.6, 8, 2.4, '#C9A86A') + p('M-4 -38.6 L-3 -41 L-1.4 -39.2 L0 -42 L1.4 -39.2 L3 -41 L4 -38.6Z', '#C9A86A');
+      o += c(-12, -29, 2.2, pi) + c(12, -29, 2.2, so);
+      // grupos de esculturas sobre los arcos laterales
+      [-26, 26].forEach(x => { o += p(`M${x - 6} -10 L${x - 5} -14 Q${x - 3} -20 ${x} -20.5 Q${x + 3} -20 ${x + 5} -14 L${x + 6} -10Z`, x < 0 ? pi : so) + c(x, -21.5, 1.8, x < 0 ? pi : so) + r(x - 7, -11.5, 14, 1.6, os); });
+      [-44, 44].forEach(x => { o += r(x - 5, -13, 10, 3, x < 0 ? pi : so) + r(x - 6, -10.4, 12, 1, os); });
+      // tres arcos de medio punto y dos puertas adinteladas (se ve el cielo a través)
+      const arco = (x, w, top, bot) => `M${x - w / 2} ${bot} L${x - w / 2} ${top + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${top + w / 2} L${x + w / 2} ${bot}Z`;
+      [[-22, 11.5], [0, 13], [22, 11.5]].forEach(([x, w]) => {
+        o += p(arco(x, w + 3, 1, 25), so) + p(arco(x, w, 3, 25), hueco);
+        o += r(x - w / 2, 18, w, 7, '#E7C391') + p(`M${x - 1.8} 1.6 L${x + 1.8} 1.6 L${x + 1.2} 4.6 L${x - 1.2} 4.6Z`, os);
+      });
+      [-44, 44].forEach(x => { o += r(x - 5.6, 7.4, 11.2, 17.6, so) + r(x - 4.4, 9, 8.8, 16, hueco) + r(x - 4.4, 18.5, 8.8, 6.5, '#E7C391') + r(x - 6, 6, 12, 1.6, os); });
+      // columnas jónicas y pilastras
+      [-33, -11, 11, 33].forEach(x => { o += r(x - 1.8, -3, 3.6, 28, cl) + r(x + .6, -3, 1.2, 28, so) + r(x - 2.6, -4, 5.2, 1.8, os) + c(x - 2.2, -3, .9, os) + c(x + 2.2, -3, .9, os) + r(x - 2.4, 23.4, 4.8, 1.6, os); });
+      [-51, 51].forEach(x => o += r(x - 1.5, -4, 3, 29, so));
+      o += '</g>';
+      // plaza de la Independencia: glorieta con flores
+      o += r(-62, 34.6, 124, 28, '#9A8B8C') + r(-62, 34.6, 124, 1.4, '#7E6F72');
+      o += e(0, 48.5, 42, 8, '#6F9A5B') + e(0, 47.5, 34, 5.4, '#7FAA66');
+      [[-26, 47.5, '#E5484D'], [-18, 45.6, '#F7D046'], [-10, 48.4, '#E5484D'], [-2, 45.6, '#FFFFFF'], [6, 48.4, '#E5484D'], [14, 45.6, '#F7D046'], [22, 48.4, '#E5484D'], [28, 46.4, '#FFFFFF']].forEach(([x, y, col]) => o += c(x, y, 1.5, col));
+      o += s('M-62 58 Q0 53 62 58', '#B8AAA8', 1.2, 'stroke-dasharray="4 3"');
+      o += mariposa(-34, -42, 10, '#F7D046', -10);
       return o;
     },
     paisaje() {
