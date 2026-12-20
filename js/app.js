@@ -206,7 +206,7 @@
     num++;
     const fotos = ci.fotos || [];
     const fotosHTML = fotos.length
-      ? `<div class="fotos f${Math.min(fotos.length, 2)}">${fotos.slice(0, 2).map((f, i) => `<figure class="foto foto${i + 1}"><img src="${esc(f)}" alt="${esc(ci.nombre)}" loading="lazy"><i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i></figure>`).join('')}</div>`
+      ? `<div class="fotos f${Math.min(fotos.length, 3)}">${fotos.slice(0, 3).map((f, i) => `<figure class="foto foto${i + 1}"><img src="${esc(f)}" alt="${esc(ci.nombre)}" loading="lazy"><i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i></figure>`).join('')}</div>`
       : visado(ci, num);
     add(`<div class="page ciudad der ${fotos.length ? 'con-fotos' : 'sin-fotos'} ${ci.frase ? 'con-frase' : ''} ${claseTema(ci.id)}">${fondo()}${paisaje(ci.id, 'der')}
         ${cabecera(pad2(num), nV === 1 ? '1 VISITA' : nV + ' VISITAS')}
@@ -254,25 +254,35 @@
   let flip = null, modo = null, anchoPag = 0, altoPag = 0, actual = 0;
 
   // cantos del libro: tapas y hojas que asoman por los lados y por abajo
-  function cantos() {
+  // capas de hojas que asoman por cada lado para la página idx (con el pasaporte cerrado no se ve ninguna)
+  function ladosPara(idx) {
+    const n = paginas.length, maxCapas = 8;
+    if (idx === 0 || idx >= n - 1) return {};
+    const f = Math.min(1, Math.max(0, idx / (n - 1)));
+    if (!modo) return { der: 1 + (1 - f) * (maxCapas - 1) };
+    return { izq: 1 + f * (maxCapas - 1), der: 1 + (1 - f) * (maxCapas - 1) };
+  }
+  // idxIzq / idxDer: a qué página corresponde lo que se dibuja en cada lado
+  // (al pasar hoja, el lado que se levanta ya muestra el destino y el lado donde cae, lo de antes)
+  function cantos(idxIzq, idxDer) {
     const lomo = document.getElementById('lomo');
     if (!lomo || !flip) return;
-    const n = paginas.length, i = flip.getCurrentPageIndex();
+    const i = flip.getCurrentPageIndex();
+    if (idxIzq === undefined) idxIzq = i;
+    if (idxDer === undefined) idxDer = idxIzq;
     const u = anchoPag / 100, pw = anchoPag, ph = altoPag;
-    // con el pasaporte cerrado solo se ve la tapa, que es más grande que las hojas y las tapa
-    if (i === 0 || i >= n - 1) { lomo.innerHTML = ''; return; }
-    const f = Math.min(1, Math.max(0, i / (n - 1)));
-    const paso = Math.max(1.2, 0.32 * u), maxCapas = 8, b = 1.0 * u, r = 2.6 * u;
-    let mitades;
-    if (!modo) mitades = [['der', 0, 1 + (1 - f) * (maxCapas - 1)]];
-    else mitades = [['izq', 0, 1 + f * (maxCapas - 1)], ['der', pw, 1 + (1 - f) * (maxCapas - 1)]];
+    const paso = Math.max(1.2, 0.32 * u), b = 1.0 * u, r = 2.6 * u;
+    const mitades = [];
+    const izq = ladosPara(idxIzq).izq, der = ladosPara(idxDer).der;
+    if (izq) mitades.push(['izq', 0, izq]);
+    if (der) mitades.push(['der', modo ? pw : 0, der]);
     let h = '';
     mitades.forEach(([lado, x0, capas]) => {
-      const k = Math.round(capas), izq = lado === 'izq', sx = izq ? -1 : 1;
+      const k = Math.round(capas), esIzq = lado === 'izq', sx = esIzq ? -1 : 1;
       const t = k * paso, abajo = k * paso * 0.7;
-      const rad = izq ? `${r}px 0 0 ${r}px` : `0 ${r}px ${r}px 0`;
+      const rad = esIzq ? `${r}px 0 0 ${r}px` : `0 ${r}px ${r}px 0`;
       // tapa (cartón forrado), un poco más grande que el bloque de hojas
-      h += `<div class="l-tapa" style="left:${(izq ? x0 - t - b : x0).toFixed(1)}px;top:${(-b * 0.5).toFixed(1)}px;width:${(pw + t + b).toFixed(1)}px;height:${(ph + abajo + b * 1.5).toFixed(1)}px;border-radius:${rad}"></div>`;
+      h += `<div class="l-tapa" style="left:${(esIzq ? x0 - t - b : x0).toFixed(1)}px;top:${(-b * 0.5).toFixed(1)}px;width:${(pw + t + b).toFixed(1)}px;height:${(ph + abajo + b * 1.5).toFixed(1)}px;border-radius:${rad}"></div>`;
       // hojas apiladas: cada una asoma un poco por el canto y por abajo, con las esquinas redondeadas
       for (let c = k; c >= 1; c--) {
         const dx = sx * c * paso, dy = c * paso * 0.7;
@@ -281,6 +291,21 @@
       }
     });
     lomo.innerHTML = h;
+  }
+  // página a la que se va al pasar hoja hacia delante (+1) o hacia atrás (-1)
+  function destinoDe(dir) {
+    const n = paginas.length, i = flip.getCurrentPageIndex();
+    if (!modo) return Math.max(0, Math.min(n - 1, i + dir));
+    if (dir > 0) return i === 0 ? 1 : Math.min(n - 1, i + 2);
+    return i <= 1 ? 0 : (i >= n - 1 ? n - 3 : i - 2);
+  }
+  let previsto = null;
+  function alEmpezarAPasar() {
+    if (previsto === null || !flip) return;
+    const i = flip.getCurrentPageIndex();
+    if (previsto === i) return;
+    if (previsto > i) cantos(i, previsto); // hacia delante: se levanta la hoja derecha
+    else cantos(previsto, i); // hacia atrás: se levanta la hoja izquierda
   }
 
   function medidas() {
@@ -323,7 +348,15 @@
     flip.loadFromHTML(book.querySelectorAll('.page'));
     window.__flip = flip;
     flip.on('flip', ev => { actual = ev.data; actualizar(); });
-    flip.on('changeState', ev => { if (ev.data === 'flipping' || ev.data === 'user_fold') document.body.classList.add('abierto'); });
+    flip.on('changeState', ev => {
+      if (ev.data === 'flipping' || ev.data === 'user_fold') { document.body.classList.add('abierto'); alEmpezarAPasar(); }
+      if (ev.data === 'read') { previsto = null; cantos(); }
+    });
+    // al tocar o arrastrar: la mitad izquierda va hacia atrás y la derecha hacia delante
+    book.addEventListener('pointerdown', ev => {
+      const rc = book.getBoundingClientRect();
+      previsto = destinoDe(ev.clientX < rc.left + rc.width / 2 ? -1 : 1);
+    }, true);
     modo = m.horizontal; anchoPag = m.pw; altoPag = m.ph;
     actual = flip.getCurrentPageIndex();
     actualizar();
@@ -343,12 +376,12 @@
     document.querySelectorAll('#indice li button').forEach(b => b.classList.toggle('activo', +b.dataset.p === i || (modo && +b.dataset.p === i + 1)));
   }
 
-  document.getElementById('ant').addEventListener('click', () => flip && flip.flipPrev('bottom'));
-  document.getElementById('sig').addEventListener('click', () => flip && flip.flipNext('bottom'));
+  document.getElementById('ant').addEventListener('click', () => { if (!flip) return; previsto = destinoDe(-1); flip.flipPrev('bottom'); });
+  document.getElementById('sig').addEventListener('click', () => { if (!flip) return; previsto = destinoDe(1); flip.flipNext('bottom'); });
   document.addEventListener('keydown', ev => {
     if (!flip) return;
-    if (ev.key === 'ArrowRight') flip.flipNext('bottom');
-    if (ev.key === 'ArrowLeft') flip.flipPrev('bottom');
+    if (ev.key === 'ArrowRight') { previsto = destinoDe(1); flip.flipNext('bottom'); }
+    if (ev.key === 'ArrowLeft') { previsto = destinoDe(-1); flip.flipPrev('bottom'); }
     if (ev.key === 'Escape') cerrarMenu();
   });
 
@@ -368,7 +401,7 @@
     if (!b || !flip) return;
     cerrarMenu();
     const destino = +b.dataset.p;
-    setTimeout(() => { if (Math.abs(destino - flip.getCurrentPageIndex()) <= 2) flip.flip(destino, 'bottom'); else { flip.turnToPage(destino); actualizar(); } }, 260);
+    setTimeout(() => { if (Math.abs(destino - flip.getCurrentPageIndex()) <= 2) { previsto = destino; flip.flip(destino, 'bottom'); } else { flip.turnToPage(destino); actualizar(); } }, 260);
   });
   const abrirMenu = () => { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('visible')); };
   function cerrarMenu() { menu.classList.remove('visible'); setTimeout(() => { menu.hidden = true; }, 250); }

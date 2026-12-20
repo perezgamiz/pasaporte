@@ -108,6 +108,9 @@ body:not(.abierto) #etiqueta { font-style: italic; }
 .fotos.f1 .foto1 { left: 50%; top: calc(var(--u) * 17); width: calc(var(--u) * 72); height: calc(var(--u) * 90); transform: translateX(-50%) rotate(1.8deg); }
 .fotos.f2 .foto1 { left: calc(var(--u) * 10); top: calc(var(--u) * 14); width: calc(var(--u) * 64); height: calc(var(--u) * 80); transform: rotate(-2.4deg); }
 .fotos.f2 .foto2 { right: calc(var(--u) * 7); top: calc(var(--u) * 78); width: calc(var(--u) * 42); height: calc(var(--u) * 42); transform: rotate(5deg); }
+.fotos.f3 .foto1 { left: calc(var(--u) * 7); top: calc(var(--u) * 14); width: calc(var(--u) * 52); height: calc(var(--u) * 76); transform: rotate(-2.4deg); }
+.fotos.f3 .foto2 { right: calc(var(--u) * 6); top: calc(var(--u) * 19); width: calc(var(--u) * 36); height: calc(var(--u) * 48); transform: rotate(4deg); }
+.fotos.f3 .foto3 { right: calc(var(--u) * 9); top: calc(var(--u) * 75); width: calc(var(--u) * 44); height: calc(var(--u) * 50); transform: rotate(-3.5deg); }
 .esq { position: absolute; width: calc(var(--u) * 6); height: calc(var(--u) * 6); background: var(--tinta); opacity: .92; }
 .esq.a { left: calc(var(--u) * -1); top: calc(var(--u) * -1); clip-path: polygon(0 0, 100% 0, 0 100%); }
 .esq.b { right: calc(var(--u) * -1); top: calc(var(--u) * -1); clip-path: polygon(0 0, 100% 0, 100% 100%); }

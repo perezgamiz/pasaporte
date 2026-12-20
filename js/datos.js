@@ -29,10 +29,10 @@ window.PASAPORTE = {
     {
       id: 'tamarit', nombre: 'Tamarit', region: 'Costa Daurada', pais: 'España', codigo: 'TMR',
       visitas: ['2026-01'],
-      fotos: ['fotos/tamarit-3.jpg', 'fotos/tamarit-2.jpg']
+      fotos: ['fotos/tamarit-3.jpg', 'fotos/tamarit-1.jpg']
     },
     {
-      id: 'venecia', nombre: 'Venecia', region: 'Véneto', pais: 'Italia', codigo: 'VCE',
+      id: 'venecia', nombre: 'Venezia', region: 'Véneto', pais: 'Italia', codigo: 'VCE',
       visitas: ['2026-03'],
       extras: [{ tipo: 'transito', nombre: 'Murano', fecha: '2026-03' }, { tipo: 'transito', nombre: 'Burano', fecha: '2026-03' }],
       fotos: ['fotos/venecia-1.jpg', 'fotos/venecia-3.jpg']
@@ -41,22 +41,22 @@ window.PASAPORTE = {
       id: 'madrid', nombre: 'Madrid', region: '', pais: 'España', codigo: 'MAD',
       visitas: ['2026-06'],
       extras: [{ tipo: 'concierto', nombre: 'Bad Bunny', fecha: '2026-06' }],
-      fotos: ['fotos/madrid-2.jpg', 'fotos/madrid-3.jpg']
+      fotos: ['fotos/madrid-2.jpg', 'fotos/madrid-1.jpg']
     },
     {
       id: 'sevilla', nombre: 'Sevilla', region: 'Andalucía', pais: 'España', codigo: 'SVQ',
       visitas: ['2026-07'],
-      fotos: []
+      fotos: ['fotos/sevilla-1.jpg', 'fotos/sevilla-2.jpg']
     },
     {
       id: 'cadiz', nombre: 'Cádiz', region: 'Andalucía', pais: 'España', codigo: 'CDZ',
       visitas: ['2026-07'],
-      fotos: ['fotos/cadiz-2.jpg', 'fotos/cadiz-3.jpg']
+      fotos: ['fotos/cadiz-2.jpg', 'fotos/cadiz-1.jpg']
     },
     {
       id: 'malaga', nombre: 'Málaga', region: 'Andalucía', pais: 'España', codigo: 'AGP',
       visitas: ['2026-07'],
-      fotos: []
+      fotos: ['fotos/malaga-3.jpg', 'fotos/malaga-4.jpg', 'fotos/malaga-2.jpg']
     },
     {
       id: 'granada', nombre: 'Granada', region: 'Andalucía', pais: 'España', codigo: 'GRX',
