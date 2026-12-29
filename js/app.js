@@ -83,7 +83,7 @@
   }
 
   // sellos pequeños de escala (tránsito) o de concierto
-  function extra(x, tinta, i) {
+  function extra(x, tinta, i, papel) {
     const [y, m] = String(x.fecha || '').split('-');
     const fecha = (MESES[m] || '') + ' ' + (y || '');
     const rot = ((rnd(i * 13 + x.nombre.length) - .5) * 26).toFixed(1);
@@ -96,6 +96,27 @@
         <text x="52" y="58" text-anchor="middle" class="e-cod" fill="${tinta}">${esc(fecha)}</text>
         <path transform="translate(95.5 10.5) scale(.82)" d="M6 0 L18 -3 V14 A4 3 0 1 1 15 11.4 V2 L9 3.6 V17 A4 3 0 1 1 6 14.4Z" fill="${tinta}"/>
         ${estrella(103, 56, 4.6, tinta)}
+      </svg></div>`;
+    }
+    if (x.tipo === 'tapa') {
+      // mini sello de una tapa: pan abajo, tres champiñones y una gambita arriba
+      const pa = papel || '#FFFFFF', k = tinta;
+      const sombrero = (y, dx) => `<path d="M${-13 + dx} ${y + 3.2} Q${-13 + dx} ${y} ${-9 + dx} ${y} L${9 + dx} ${y} Q${13 + dx} ${y} ${13 + dx} ${y + 3.2} Q${13 + dx} ${y + 6.4} ${9 + dx} ${y + 6.4} L${-9 + dx} ${y + 6.4} Q${-13 + dx} ${y + 6.4} ${-13 + dx} ${y + 3.2}Z" fill="${k}"/>` +
+        `<path d="M${-10 + dx} ${y + 2} Q${dx} ${y + 0.6} ${10 + dx} ${y + 2}" fill="none" stroke="${pa}" stroke-width=".9" stroke-linecap="round"/>` +
+        [-7, -2.5, 2, 6.5].map((px, j) => `<circle cx="${px + dx + (j % 2) * .8}" cy="${y + 4.2 - (j % 2) * .9}" r=".75" fill="${pa}"/>`).join('');
+      return `<div class="entrada extra redondo e-tapa" style="--rot:${rot}deg;--tinta:${tinta}" title="${esc(x.nombre)}"><svg viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="38" fill="none" stroke="${k}" stroke-width="2.6"/><circle r="26.5" fill="none" stroke="${k}" stroke-width="1" stroke-dasharray="2 2.2"/>
+        <g class="sello-letras">${textoCircular(x.nombre.toUpperCase(), 30.2, 7.4, true, k)}${textoCircular(('Tapa · ' + fecha).toUpperCase(), 34.6, 5.6, false, k)}</g>
+        ${estrella(-31.5, 0, 2.4, k)}${estrella(31.5, 0, 2.4, k)}
+        <path d="M-9 10.5 Q0 8.6 9 10.5 L9.6 19 Q9.6 21.4 7.4 21.4 L-7.4 21.4 Q-9.6 21.4 -9.6 19Z" fill="none" stroke="${k}" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M-5.5 14 l1.4 .6 M-1 16.6 l1.2 -.5 M3.6 13.6 l1.2 .7 M5.4 18 l-1 .5 M-6 18.6 l1 .3 M.6 12.6 l.9 .5" stroke="${k}" stroke-width="1" stroke-linecap="round"/>
+        ${sombrero(3.4, .6)}${sombrero(-3.2, -.8)}${sombrero(-9.8, .4)}
+        <path d="M.4 -9.8 L.4 -15" stroke="${k}" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M-7 -13 C-9 -19 -5 -24.5 1 -24.5 C6 -24.5 9 -21 8.6 -16.4 C8.4 -13.6 6.4 -12.4 4.2 -12.8 C3 -13 2.6 -14.2 2.8 -15.4 C3 -18 1.4 -19.6 -.6 -19.4 C-3 -19.2 -4 -17 -3.4 -13.6Z" fill="${k}"/>
+        <path d="M-7.6 -13.4 L-9.8 -9.4 L-5.6 -10.8 L-1.6 -9.4 L-3 -13.4Z" fill="${k}"/>
+        <path d="M-3.6 -15.4 L-7.8 -16.2 M-2.4 -18.4 L-5.8 -22 M0 -19.5 L.4 -24.2 M2.4 -18.8 L5 -23" stroke="${pa}" stroke-width=".8" stroke-linecap="round"/>
+        <circle cx="6.2" cy="-16.8" r=".85" fill="${pa}"/>
+        <path d="M8.4 -16.8 Q11 -18.4 13.2 -21.4 M8.2 -15.4 Q11.4 -15.4 13.8 -17.4 M3.4 -13.4 l-.2 1.8 M5.4 -12.6 l.2 1.6" fill="none" stroke="${k}" stroke-width=".6" stroke-linecap="round"/>
       </svg></div>`;
     }
     return `<div class="entrada extra redondo" style="--rot:${rot}deg;--tinta:${tinta}" title="${esc(x.nombre)}"><svg viewBox="0 0 80 80" aria-hidden="true">
@@ -201,12 +222,12 @@
         <div class="ciudad-sello">${sello(ci.id, ci.nombre, (ci.region ? ci.region + ' · ' : '') + ci.pais, 'gastado')}</div>
         <h2 class="ciudad-nombre">${esc(ci.nombre)}</h2>
         <div class="ciudad-region">${esc(((ci.region ? ci.region + ' · ' : '') + ci.pais).toUpperCase())}</div>
-        <div class="entradas n${Math.min(nV + (ci.extras || []).length, 4)}">${visitas.map((v, i) => entrada(v, ci.codigo || ci.nombre.slice(0, 3).toUpperCase(), t, i, num)).join('')}${(ci.extras || []).map((x, i) => extra(x, t, i + num)).join('')}</div>
+        <div class="entradas n${Math.min(nV + (ci.extras || []).length, 4)}">${visitas.map((v, i) => entrada(v, ci.codigo || ci.nombre.slice(0, 3).toUpperCase(), t, i, num)).join('')}${(ci.extras || []).map((x, i) => extra(x, t, i + num, SE.get(ci.id).tema.papel)).join('')}</div>
       </div>`, ci.nombre);
     num++;
     const fotos = ci.fotos || [];
     const fotosHTML = fotos.length
-      ? `<div class="fotos f${Math.min(fotos.length, 3)}">${fotos.slice(0, 3).map((f, i) => `<figure class="foto foto${i + 1}"><img src="${esc(f)}" alt="${esc(ci.nombre)}" loading="lazy"><i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i></figure>`).join('')}</div>`
+      ? `<div class="fotos f${Math.min(fotos.length, 3)}${ci.fotoApaisada ? ' h1' : ''}">${fotos.slice(0, 3).map((f, i) => `<figure class="foto foto${i + 1}"><img src="${esc(f)}" alt="${esc(ci.nombre)}" loading="lazy"><i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i></figure>`).join('')}</div>`
       : visado(ci, num);
     add(`<div class="page ciudad der ${fotos.length ? 'con-fotos' : 'sin-fotos'} ${ci.frase ? 'con-frase' : ''} ${claseTema(ci.id)}">${fondo()}${paisaje(ci.id, 'der')}
         ${cabecera(pad2(num), nV === 1 ? '1 VISITA' : nV + ' VISITAS')}

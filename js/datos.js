@@ -4,7 +4,8 @@
   Para añadir un viaje nuevo:
    - Si la ciudad ya existe: añade la fecha a su lista "visitas" (formato "AAAA-MM").
    - "frase" (opcional): un comentario corto que sale debajo de las fotos.
-   - "extras" (opcional): sellos pequeños de escala o de concierto.
+   - "extras" (opcional): sellos pequeños de escala (transito), de concierto o de una tapa (tapa).
+   - "fotoApaisada" (opcional): true si la primera foto es horizontal.
    - Si es una ciudad nueva: copia un bloque de "ciudades", cambia los datos y
      añade su sello y su paisaje en js/sellos.js (mismo "id").
    - Las fotos van en la carpeta fotos/.
@@ -62,12 +63,18 @@ window.PASAPORTE = {
       id: 'granada', nombre: 'Granada', region: 'Andalucía', pais: 'España', codigo: 'GRX',
       visitas: ['2026-07'],
       fotos: ['fotos/granada-1.jpg']
+    },
+    {
+      id: 'zaragoza', nombre: 'Zaragoza', region: 'Aragón', pais: 'España', codigo: 'ZAZ',
+      visitas: ['2026-12'],
+      extras: [{ tipo: 'tapa', nombre: 'El Champi', fecha: '2026-12' }],
+      fotoApaisada: true,
+      fotos: ['fotos/zaragoza-1.jpg', 'fotos/zaragoza-2.jpg']
     }
   ],
 
   // destinos pendientes: cuando vayamos, se pasan a "ciudades" con su fecha y sus fotos
   proximos: [
-    { id: 'zaragoza', nombre: 'Zaragoza', pais: 'España', previsto: 'diciembre 2026' },
     { id: 'paris', nombre: 'París', pais: 'Francia' }
   ]
 

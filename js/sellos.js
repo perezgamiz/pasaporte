@@ -579,18 +579,57 @@
   // ---------- próximos destinos ----------
   S.zaragoza = {
     tema: { tinta: '#2F6E5A', papel: '#F3F6F2', acento: '#E5B93C', fondo: '#D7E6DE' },
+    // la basílica del Pilar desde el puente de Piedra: cuatro torres, cúpulas de teja de colores y el Ebro
     arte() {
-      let o = r(-62, -62, 124, 124, '#DDEBF2');
-      const b = '#E7CFA8';
-      o += r(-46, -4, 92, 26, b);
-      [[-52, -40], [44, -40], [-32, -30], [24, -30]].forEach(([x, y]) => o += r(x, y, 8, 36 + (y + 40), b) + p(`M${x - 0.5} ${y} L${x + 4} ${y - 9} L${x + 8.5} ${y}Z`, '#2E7D5B'));
-      o += p('M-14 -4 Q-14 -24 0 -26 Q14 -24 14 -4Z', '#2E7D5B') + s('M-7 -4 Q-7 -20 0 -26 M7 -4 Q7 -20 0 -26 M0 -4 L0 -26', '#E5B93C', 1.4) + r(-2, -32, 4, 6, b);
-      [[-26, '#2D5DA1'], [26, '#2D5DA1']].forEach(([x, f]) => o += p(`M${x - 8} -4 Q${x - 8} -15 ${x} -16 Q${x + 8} -15 ${x + 8} -4Z`, f) + s(`M${x} -4 L${x} -16 M${x - 4} -4 Q${x - 4} -12 ${x} -16 M${x + 4} -4 Q${x + 4} -12 ${x} -16`, '#FFFFFF', 0.9));
-      o += r(-62, 22, 124, 40, '#5C8FB0');
-      o += r(-62, 22, 124, 7, '#D8BE95');
-      for (let x = -56; x < 62; x += 18) o += p(`M${x} 29 L${x} 38 Q${x + 7} 30 ${x + 14} 38 L${x + 14} 29Z`, '#D8BE95');
-      o += s(ola(-62, 62, 48, 1.4, 10), '#9CC0D6', 1.1);
-      o += mariposa(30, -38, 12, '#E5B93C', 10);
+      let o = r(-62, -62, 124, 124, '#7FB1DB') + r(-62, -40, 124, 22, '#9CC4E6') + r(-62, -18, 124, 40, '#BBD7EE');
+      const pi = '#EBCB8C', so = '#D2A962', os = '#B48A4A', vd = '#2E7D5B', am = '#E5B93C', az = '#2D5DA1', bl = '#F7F1E3';
+      // torre: fuste, dos cuerpos, cupulín, linterna y aguja
+      const torre = (x, base, k) => {
+        const w = 9 * k, h1 = 30 * k, h2 = 9 * k, h3 = 6.5 * k;
+        let t = r(x - w / 2, base - h1, w, h1, pi) + r(x + w / 2 - w * .26, base - h1, w * .26, h1, so);
+        for (let y = base - h1 + 4 * k; y < base - 3 * k; y += 7 * k) t += r(x - w * .14, y, w * .28, 3.4 * k, os, `rx="${1.3 * k}"`);
+        const y2 = base - h1;
+        t += r(x - w / 2 - .8 * k, y2 - 1.4 * k, w + 1.6 * k, 1.6 * k, bl);
+        t += r(x - w * .38, y2 - 1.4 * k - h2, w * .76, h2, pi) + r(x + w * .38 - w * .2, y2 - 1.4 * k - h2, w * .2, h2, so) + r(x - w * .1, y2 - h2 + 1.2 * k, w * .2, 4.4 * k, os, `rx="${1 * k}"`);
+        const y3 = y2 - 1.4 * k - h2;
+        t += r(x - w * .44, y3 - 1.2 * k, w * .88, 1.4 * k, bl);
+        t += r(x - w * .28, y3 - 1.2 * k - h3, w * .56, h3, pi) + r(x + w * .28 - w * .16, y3 - 1.2 * k - h3, w * .16, h3, so);
+        const y4 = y3 - 1.2 * k - h3;
+        t += p(`M${x - w * .32} ${y4} Q${x - w * .32} ${y4 - 4.4 * k} ${x} ${y4 - 5 * k} Q${x + w * .32} ${y4 - 4.4 * k} ${x + w * .32} ${y4}Z`, vd);
+        t += s(`M${x} ${y4 - 5 * k} L${x} ${y4 - 10 * k}`, os, .7 * k) + c(x, y4 - 7 * k, .9 * k, am);
+        return t;
+      };
+      // cúpula de tejas: base, gajos de colores y linterna
+      const cupula = (x, base, rr, alto, linterna) => {
+        let t = r(x - rr * .92, base - 3.2, rr * 1.84, 3.4, pi) + r(x - rr * .92, base - 3.2, rr * 1.84, .9, bl);
+        const top = base - 3.2 - alto;
+        t += p(`M${x - rr} ${base - 3.2} Q${x - rr} ${top} ${x} ${top} Q${x + rr} ${top} ${x + rr} ${base - 3.2}Z`, am);
+        [-.62, 0, .62].forEach((f, j) => t += p(`M${x + f * rr - rr * .16} ${base - 3.2} Q${x + f * rr * .7} ${top + alto * .2} ${x + f * rr * .25} ${top + .4} Q${x + f * rr * .7 + rr * .16} ${top + alto * .25} ${x + f * rr + rr * .16} ${base - 3.2}Z`, j === 1 ? vd : az));
+        t += s(`M${x - rr * .9} ${base - 3.2 - alto * .3} Q${x} ${base - 3.2 - alto * .42} ${x + rr * .9} ${base - 3.2 - alto * .3}`, bl, .7);
+        if (linterna) t += r(x - rr * .16, top - rr * .55, rr * .32, rr * .55, pi) + p(`M${x - rr * .2} ${top - rr * .55} Q${x} ${top - rr * .9} ${x + rr * .2} ${top - rr * .55}Z`, vd) + s(`M${x} ${top - rr * .9} L${x} ${top - rr * 1.3}`, os, .6);
+        return t;
+      };
+      // torres de detrás, cúpulas y torres de delante
+      o += torre(-29, 2, .78) + torre(29, 2, .78);
+      o += cupula(-39, -4, 4.6, 5, true) + cupula(39, -4, 4.6, 5, true) + cupula(-18, -6, 7, 8, true) + cupula(18, -6, 7, 8, true);
+      o += r(-10.5, -15, 21, 8, pi) + r(-10.5, -15, 21, 1, bl) + [-7, -2.4, 2.2].map(x => r(x, -13, 2.2, 4, os, 'rx="1"')).join('');
+      o += cupula(0, -14, 12, 15, true);
+      // cuerpo de la basílica
+      o += r(-50, -6, 100, 26, pi) + r(-50, -6, 100, 1.8, bl) + r(-50, -4.2, 100, 1, os) + r(-50, 16, 100, 4, so);
+      for (let x = -44; x <= 44; x += 8) o += r(x - 1.1, -3, 2.2, 19, so);
+      for (let x = -40; x <= 40; x += 8) o += r(x - 1.4, 1, 2.8, 5, os, 'rx="1.4"') + r(x - 1.4, 9, 2.8, 4.6, os, 'rx="1.4"');
+      o += torre(-44, 20, 1) + torre(44, 20, 1);
+      // el Ebro con el reflejo dorado
+      o += r(-62, 20, 124, 42, '#4F87B0');
+      [-44, -28, -12, 0, 12, 28, 44].forEach((x, j) => o += r(x - 2.6, 21 + (j % 2) * 1.6, 5.2, 1.4, '#D9B46A', 'opacity=".75"') + r(x - 1.6, 24.6 + (j % 2), 3.2, 1.2, '#D9B46A', 'opacity=".55"'));
+      // puente de Piedra
+      const pd = '#D8BE95', pds = '#BCA07A';
+      o += r(-62, 30, 124, 6, pd) + r(-62, 29, 124, 1.4, pds);
+      for (let x = -62; x < 62; x += 25) o += p(`M${x} 36 L${x} 50 Q${x + 12.5} 36 ${x + 25} 50 L${x + 25} 36Z`, pd) + r(x - 2, 36, 4, 14, pds);
+      o += s(ola(-62, 62, 55, 1.4, 10), '#8DB7D6', 1.1);
+      // columna con el león del puente
+      o += r(48, 12, 4.4, 18, pd) + r(47.2, 11, 6, 1.6, pds) + p('M47 11 Q47.4 6 50.6 5.6 Q53.8 5.8 54.2 9 L54.2 11Z', '#B48A4A') + c(51.6, 5.2, 2.1, '#B48A4A');
+      o += mariposa(-12, -48, 10, '#E5B93C', -10);
       return o;
     },
     paisaje() {
